@@ -25,3 +25,7 @@ jobs:
           VALIDATE_ALL_CODEBASE: false
           DEFAULT_BRANCH: "master"
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Relaxed Markdown rules for these converted notes
+          MARKDOWN_CONFIG_FILE: .markdownlint.yml
+          # Natural-language prose linting is too noisy for personal notes
+          VALIDATE_NATURAL_LANGUAGE: false

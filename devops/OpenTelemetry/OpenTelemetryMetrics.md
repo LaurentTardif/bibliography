@@ -33,11 +33,7 @@ https://github.com/OpenObservability/OpenMetrics/blob/main/specification/OpenMet
 
 https://prometheus.io/docs/instrumenting/exporters/
 
-
-
 ### Ceph
-
-
 
 | metrics |  details |
 |----------|------------|
@@ -86,9 +82,7 @@ https://prometheus.io/docs/instrumenting/exporters/
 | ceph_pool_wr| CLIENT write operations per pool (writes per second)|
 | ceph_pool_wr_bytes| CLIENT write operation in bytes per pool|
 
-
 ### gitlab
-
 
 | metrics |  type | since | descrition | labels |
 |--------------|-----------|------------|------------|------------|
