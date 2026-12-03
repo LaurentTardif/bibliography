@@ -8,7 +8,7 @@ This tutorial assumes you are starting fresh and have no existing Kafka or ZooKe
 
 Download the 0.11.0.1 release and un-tar it.
 
-```
+```bash
 
 > tar -xzf kafka_2.11-0.11.0.1.tgz
 > cd kafka_2.11-0.11.0.1
@@ -19,7 +19,7 @@ Download the 0.11.0.1 release and un-tar it.
 
 Kafka uses ZooKeeper so you need to first start a ZooKeeper server if you don't already have one. You can use the convenience script packaged with kafka to get a quick-and-dirty single-node ZooKeeper instance.
 
-```
+```bash
 > bin/zookeeper-server-start.sh config/zookeeper.properties
 [2013-04-22 15:01:37,495] INFO Reading configuration from: config/zookeeper.properties (org.apache.zookeeper.server.quorum.QuorumPeerConfig)
 ...
@@ -27,7 +27,7 @@ Kafka uses ZooKeeper so you need to first start a ZooKeeper server if you don't 
 
 Now start the Kafka server:
 
-```
+```bash
 > bin/kafka-server-start.sh config/server.properties
 [2013-04-22 15:01:47,028] INFO Verifying properties (kafka.utils.VerifiableProperties)
 [2013-04-22 15:01:47,051] INFO Property socket.send.buffer.bytes is overridden to 1048576 (kafka.utils.VerifiableProperties)
@@ -38,13 +38,13 @@ Now start the Kafka server:
 
 Let's create a topic named "test" with a single partition and only one replica:
 
-```
+```bash
 > bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic test
 ```
 
 We can now see that topic if we run the list topic command:
 
-```
+```bash
 > bin/kafka-topics.sh --list --zookeeper localhost:2181
 test
 ```
@@ -57,7 +57,7 @@ Kafka comes with a command line client that will take input from a file or from 
 
 Run the producer and then type a few messages into the console to send to the server.
 
-```
+```bash
 > bin/kafka-console-producer.sh --broker-list localhost:9092 --topic test
 This is a message
 This is another message
@@ -67,7 +67,7 @@ This is another message
 
 Kafka also has a command line consumer that will dump out messages to standard output.
 
-```
+```bash
 > bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test --from-beginning
 This is a message
 This is another message
@@ -83,14 +83,14 @@ So far we have been running against a single broker, but that's no fun. For Kafk
 
 First we make a config file for each of the brokers (on Windows use the copy command instead):
 
-```
+```bash
 > cp config/server.properties config/server-1.properties
 > cp config/server.properties config/server-2.properties
 ```
 
 Now edit these new files and set the following properties:
 
-```
+```properties
 config/server-1.properties:
     broker.id=1
     listeners=PLAINTEXT://:9093
@@ -106,7 +106,7 @@ The broker.id property is the unique and permanent name of each node in the clus
 
 We already have Zookeeper and our single node started, so we just need to start the two new nodes:
 
-```
+```bash
 > bin/kafka-server-start.sh config/server-1.properties &
 ...
 > bin/kafka-server-start.sh config/server-2.properties &
@@ -115,13 +115,13 @@ We already have Zookeeper and our single node started, so we just need to start 
 
 Now create a new topic with a replication factor of three:
 
-```
+```bash
 > bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 3 --partitions 1 --topic my-replicated-topic
 ```
 
 Okay but now that we have a cluster how can we know which broker is doing what? To see that run the "describe topics" command:
 
-```
+```bash
 > bin/kafka-topics.sh --describe --zookeeper localhost:2181 --topic my-replicated-topic
 Topic:my-replicated-topic   PartitionCount:1    ReplicationFactor:3 Configs:
     Topic: my-replicated-topic  Partition: 0    Leader: 1   Replicas: 1,2,0 Isr: 1,2,0
@@ -137,7 +137,7 @@ Note that in my example node 1 is the leader for the only partition of the topic
 
 We can run the same command on the original topic we created to see where it is:
 
-```
+```bash
 > bin/kafka-topics.sh --describe --zookeeper localhost:2181 --topic test
 Topic:test  PartitionCount:1    ReplicationFactor:1 Configs:
     Topic: test Partition: 0    Leader: 0   Replicas: 0 Isr: 0
@@ -147,7 +147,7 @@ So there is no surprise there—the original topic has no replicas and is on ser
 
 Let's publish a few messages to our new topic:
 
-```
+```bash
 > bin/kafka-console-producer.sh --broker-list localhost:9092 --topic my-replicated-topic
 ...
 my test message 1
@@ -157,7 +157,7 @@ my test message 2
 
 Now let's consume these messages:
 
-```
+```bash
 > bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --from-beginning --topic my-replicated-topic
 ...
 my test message 1
@@ -167,7 +167,7 @@ my test message 2
 
 Now let's test out fault-tolerance. Broker 1 was acting as the leader so let's kill it:
 
-```
+```bash
 > ps aux | grep server-1.properties
 7564 ttys002    0:15.91 /System/Library/Frameworks/JavaVM.framework/Versions/1.8/Home/bin/java...
 > kill -9 7564
@@ -180,7 +180,7 @@ java.exe    java  -Xmx1G -Xms1G -server -XX:+UseG1GC ... build\libs\kafka_2.11-0
 
 Leadership has switched to one of the slaves and node 1 is no longer in the in-sync replica set:
 
-```
+```bash
 > bin/kafka-topics.sh --describe --zookeeper localhost:2181 --topic my-replicated-topic
 Topic:my-replicated-topic   PartitionCount:1    ReplicationFactor:3 Configs:
     Topic: my-replicated-topic  Partition: 0    Leader: 2   Replicas: 1,2,0 Isr: 2,0
@@ -188,7 +188,7 @@ Topic:my-replicated-topic   PartitionCount:1    ReplicationFactor:3 Configs:
 
 But the messages are still available for consumption even though the leader that took the writes originally is down:
 
-```
+```bash
 > bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --from-beginning --topic my-replicated-topic
 ...
 my test message 1
@@ -204,13 +204,13 @@ Kafka Connect is a tool included with Kafka that imports and exports data to Kaf
 
 First, we'll start by creating some seed data to test with:
 
-```
+```bash
 > echo -e "foo\nbar" > test.txt
 ```
 
 Next, we'll start two connectors running in standalone mode, which means they run in a single, local, dedicated process. We provide three configuration files as parameters. The first is always the configuration for the Kafka Connect process, containing common configuration such as the Kafka brokers to connect to and the serialization format for data. The remaining configuration files each specify a connector to create. These files include a unique connector name, the connector class to instantiate, and any other configuration required by the connector.
 
-```
+```bash
 > bin/connect-standalone.sh config/connect-standalone.properties config/connect-file-source.properties config/connect-file-sink.properties
 ```
 
@@ -218,7 +218,7 @@ These sample configuration files, included with Kafka, use the default local clu
 
 During startup you'll see a number of log messages, including some indicating that the connectors are being instantiated. Once the Kafka Connect process has started, the source connector should start reading lines from test.txt and producing them to the topic connect-test, and the sink connector should start reading messages from the topic connect-test and write them to the file test.sink.txt. We can verify the data has been delivered through the entire pipeline by examining the contents of the output file:
 
-```
+```bash
 > cat test.sink.txt
 foo
 bar
@@ -226,7 +226,7 @@ bar
 
 Note that the data is being stored in the Kafka topic connect-test, so we can also run a console consumer to see the data in the topic (or use custom consumer code to process it):
 
-```
+```bash
 > bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic connect-test --from-beginning
 {"schema":{"type":"string","optional":false},"payload":"foo"}
 {"schema":{"type":"string","optional":false},"payload":"bar"}
@@ -235,7 +235,7 @@ Note that the data is being stored in the Kafka topic connect-test, so we can al
 
 The connectors continue to process data, so we can add data to the file and see it move through the pipeline:
 
-```
+```bash
 > echo "Another line" >> test.txt
 ```
 
@@ -281,7 +281,7 @@ As the first step, we will start Kafka (unless you already have it started) and 
 
 Download the 0.11.0.1 release and un-tar it. Note that there are multiple downloadable Scala versions and we choose to use the recommended version (2.11) here:
 
-```
+```bash
 > tar -xzf kafka_2.11-0.11.0.1.tgz
 > cd kafka_2.11-0.11.0.1
 ```
@@ -290,7 +290,7 @@ Download the 0.11.0.1 release and un-tar it. Note that there are multiple downlo
 
 Kafka uses ZooKeeper so you need to first start a ZooKeeper server if you don't already have one. You can use the convenience script packaged with kafka to get a quick-and-dirty single-node ZooKeeper instance.
 
-```
+```bash
 > bin/zookeeper-server-start.sh config/zookeeper.properties
 [2013-04-22 15:01:37,495] INFO Reading configuration from: config/zookeeper.properties (org.apache.zookeeper.server.quorum.QuorumPeerConfig)
 ...
@@ -298,7 +298,7 @@ Kafka uses ZooKeeper so you need to first start a ZooKeeper server if you don't 
 
 Now start the Kafka server:
 
-```
+```bash
 > bin/kafka-server-start.sh config/server.properties
 [2013-04-22 15:01:47,028] INFO Verifying properties (kafka.utils.VerifiableProperties)
 [2013-04-22 15:01:47,051] INFO Property socket.send.buffer.bytes is overridden to 1048576 (kafka.utils.VerifiableProperties)
@@ -309,7 +309,7 @@ Now start the Kafka server:
 
 Next, we create the input topic named streams-plaintext-input and the output topic named streams-wordcount-output:
 
-```
+```bash
 > bin/kafka-topics.sh --create \
     --zookeeper localhost:2181 \
     --replication-factor 1 \
@@ -327,7 +327,7 @@ Created topic "streams-wordcount-output".
 
 The created topic can be described with the same kafka-topics tool:
 
-```
+```bash
 > bin/kafka-topics.sh --zookeeper localhost:2181 --describe
  
 Topic:streams-plaintext-input   PartitionCount:1    ReplicationFactor:1 Configs:
@@ -340,20 +340,20 @@ Topic:streams-wordcount-output  PartitionCount:1    ReplicationFactor:1 Configs:
 
 The following command starts the WordCount demo application:
 
-```
+```bash
 > bin/kafka-run-class.sh org.apache.kafka.streams.examples.wordcount.WordCountDemo
 ```
 
 The demo application will read from the input topic streams-plaintext-input, perform the computations of the WordCount algorithm on each of the read messages, and continuously write its current results to the output topic streams-wordcount-output. Hence there won't be any STDOUT output except log entries as the results are written back into in Kafka.
 Now we can start the console producer in a separate terminal to write some input data to this topic:
 
-```
+```bash
 > bin/kafka-console-producer.sh --broker-list localhost:9092 --topic streams-plaintext-input
 ```
 
 and inspect the output of the WordCount demo application by reading from its output topic with the console consumer in a separate terminal:
 
-```
+```bash
 > bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 \
     --topic streams-wordcount-output \
     --from-beginning \
@@ -369,7 +369,7 @@ and inspect the output of the WordCount demo application by reading from its out
 
 Now let's write some message with the console producer into the input topic streams-plaintext-input by entering a single line of text and then hit <RETURN>. This will send a new message to the input topic, where the message key is null and the message value is the string encoded text line that you just entered (in practice, input data for applications will typically be streaming continuously into Kafka, rather than being manually entered as we do in this quickstart):
 
-```
+```bash
 > bin/kafka-console-producer.sh --broker-list localhost:9092 --topic streams-plaintext-input
 ```
 
@@ -377,7 +377,7 @@ all streams lead to kafka
 
 This message will be processed by the Wordcount application and the following output data will be written to the streams-wordcount-output topic and printed by the console consumer:
 
-```
+```bash
 > bin/kafka-console-consumer.sh --bootstrap-server localhost:9092
     --topic streams-wordcount-output \
     --from-beginning \
@@ -397,7 +397,7 @@ kafka   1
 Here, the first column is the Kafka message key in java.lang.String format and represents a word that is being counted, and the second column is the message value in java.lang.Longformat, representing the word's latest count.
 Now let's continue writing one more message with the console producer into the input topic streams-plaintext-input. Enter the text line "hello kafka streams" and hit <RETURN>. Your terminal should look as follows:
 
-```
+```bash
 > bin/kafka-console-producer.sh --broker-list localhost:9092 --topic streams-plaintext-input
 all streams lead to kafka
 hello kafka streams
@@ -405,7 +405,7 @@ hello kafka streams
 
 In your other terminal in which the console consumer is running, you will observe that the WordCount application wrote new output data:
 
-```
+```bash
 	
 > bin/kafka-console-consumer.sh --bootstrap-server localhost:9092
     --topic streams-wordcount-output \
@@ -429,7 +429,7 @@ streams 2
 
 Here the last printed lines kafka 2 and streams 2 indicate updates to the keys kafka and streams whose counts have been incremented from 1 to 2. Whenever you write further input messages to the input topic, you will observe new messages being added to the streams-wordcount-output topic, representing the most recent word counts as computed by the WordCount application. Let's enter one final input text line "join kafka summit" and hit <RETURN> in the console producer to the input topic streams-wordcount-input before we wrap up this quickstart:
 
-```
+```bash
 > bin/kafka-console-producer.sh --broker-list localhost:9092 --topic streams-wordcount-input
 all streams lead to kafka
 hello kafka streams
@@ -438,7 +438,7 @@ join kafka summit
 
 The streams-wordcount-output topic will subsequently show the corresponding updated word counts (see last three lines):
 
-```
+```bash
 > bin/kafka-console-consumer.sh --bootstrap-server localhost:9092
     --topic streams-wordcount-output \
     --from-beginning \

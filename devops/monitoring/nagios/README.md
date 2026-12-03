@@ -32,7 +32,7 @@ From
 
 add the following content to display the current date :
 
-```
+```html
   <html>
     <body>
 		<div style="width: 100%; font-size: 40px; font-weight: bold; text-align: center;">

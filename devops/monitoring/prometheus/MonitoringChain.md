@@ -39,7 +39,7 @@ And then, when you have alerts, you can plug cachet.
 
 ### Creating the docker image for the grok exporter
 
-```
+```text
 #
 # Docker file for grok exporter
 # 
@@ -50,7 +50,7 @@ Let's build it, and store the image locally (for the test, you can push it to yo
 
 ### Docker compose file
 
-```
+```yaml
 version: '3.3'
 
 services:
@@ -166,7 +166,7 @@ Let's have a look at some configuration files :
 
 The prometheus.yml  :
 
-```
+```yaml
 global:
   scrape_interval:     15s
   evaluation_interval: 15s
@@ -198,7 +198,7 @@ alerting:
 
 The alert.rules.yml
 
-```
+```yaml
 groups:
   - name: example
   rules:
@@ -223,7 +223,7 @@ groups:
 
 The alertmanager.yml, where we define one route, to send all alerts to the cachetglue service (it will send directly the information to cachet)
 
-```
+```yaml
 global:
   resolve_timeout: 5m
 
@@ -254,7 +254,7 @@ The cachet glue need to be compile, and packaged from : https://github.com/gregd
 
 The docker file is included :
 
-```
+```dockerfile
 # Building
 # --------
 FROM golang:1.11-alpine as builder

@@ -36,7 +36,7 @@ docker run docker/whalesay cowsay Laurent
 Now we can create a docker image.
 vi Dockerfile
 
-```
+```dockerfile
 
 FROM docker/whalesay:latest
 RUN apt-get -y update && apt-get install -y fortunes

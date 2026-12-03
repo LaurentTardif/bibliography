@@ -6,7 +6,8 @@ Notes techniques personnelles, en Markdown, organisées par domaine.
 
 ### Architecture
 
-- [Dependencies Management](architecture/Dependencies/DependenciesManagement.md)
+- [Gestion des dépendances](architecture/Dependencies/README.md)
+  - [Détail : stratégies et outils Maven](architecture/Dependencies/DependenciesManagement.md)
 
 ### Big Data
 
@@ -31,9 +32,10 @@ Notes techniques personnelles, en Markdown, organisées par domaine.
 
 ### DevOps
 
-- [Client](devops/OpenTelemetry/OpenTelemetry.md)
-  - [OpenTelemetry metrics](devops/OpenTelemetry/OpenTelemetryMetrics.md)
-  - [Open Telemetry Semantics](devops/OpenTelemetry/OpenTelemetryOneTable.md)
+- [OpenTelemetry](devops/OpenTelemetry/README.md)
+  - [Conventions sémantiques — attributs](devops/OpenTelemetry/OpenTelemetry.md)
+  - [Metrics & concepts](devops/OpenTelemetry/OpenTelemetryMetrics.md)
+  - [Conventions sémantiques — table unique](devops/OpenTelemetry/OpenTelemetryOneTable.md)
 - [Ansible](devops/ansible/README.md)
 - [Chocolatey](devops/chocolatey/README.md)
   - [PuppetChocolatey](devops/chocolatey/PuppetChocolatey.md)
@@ -41,7 +43,8 @@ Notes techniques personnelles, en Markdown, organisées par domaine.
   - [Automtation of internalisation](devops/chocolatey/automated.md)
   - [PRO version](devops/chocolatey/pro.md)
   - [Runtime](devops/chocolatey/runtime.md)
-- [How to move your configuration files to template](devops/condf_etcd/SampleConfiguration.md)
+- [Configuration dynamique : etcd + confd](devops/condf_etcd/README.md)
+  - [Tutoriel : externaliser sa configuration](devops/condf_etcd/SampleConfiguration.md)
   - [Confd](devops/condf_etcd/confd.md)
   - [ETCD](devops/condf_etcd/etcd.md)
 - [Git](devops/git/README.md)
@@ -59,8 +62,10 @@ Notes techniques personnelles, en Markdown, organisées par domaine.
 - [Registry](devops/registry/README.md)
   - [Nexus](devops/registry/nexus.md)
   - [Questions](devops/registry/questions.md)
-- [docker security](devops/security/docker_security.md)
-- [Spring boot config](devops/services/configuration/SpringBootConfig.md)
+- [Sécurité Docker](devops/security/README.md)
+  - [Détail : images, Engine, Clair](devops/security/docker_security.md)
+- [Configuration centralisée (Spring Cloud Config)](devops/services/configuration/README.md)
+  - [Détail : Config Server pas à pas](devops/services/configuration/SpringBootConfig.md)
 - [Summary devops tools](devops/summary/README.md)
 
 ### Unix

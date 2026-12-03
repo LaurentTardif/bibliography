@@ -26,7 +26,7 @@ From
 - Description / TYPE / Name value
 
 ex :
-```
+```text
 # HELP go_memstats_alloc_bytes_total Total number of bytes allocated, even if freed.
 # TYPE go_memstats_alloc_bytes_total counter
 go_memstats_alloc_bytes_total 1.289432e+06  

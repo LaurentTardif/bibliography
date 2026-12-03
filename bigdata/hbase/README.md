@@ -516,7 +516,7 @@ Update configuration files
 
 1. hbase-site.xml
 
-```
+```xml
 <property>
  <name>hbase.cluster.distributed</name>
  <value>true</value>
@@ -1027,7 +1027,7 @@ The problem is that all the data is going to pile up in the first 2 regions and 
 
 To conclude this example, the following is an example of how appropriate splits can be pre-created for hex-keys:.
 
-```
+```java
 public static boolean createTable(Admin admin, HTableDescriptor table, byte[][] splits)
 throws IOException {
   try {
@@ -1276,7 +1276,7 @@ irbrc file-irbrc configuration to save all command history of all hbase shell in
 
 **minimal configuration of irbrc-**
 
-```
+```ruby
 more ~/.irbrc
 require 'irb/ext/save-history'
 IRB.conf[:SAVE_HISTORY] = 100
@@ -1290,7 +1290,7 @@ end
 
 #### enabling debug model
 
-```
+```text
 hbase>debug
 or
 ./bin/hbase shell -d
@@ -1300,7 +1300,7 @@ or
 
 counters with hbase- hbase offers counter feature, counters are very useful in statistics
 
-```
+```text
 hbase(main):001:0> create 'account', 'id'
 0 row(s) in 1.1930 seconds
 hbase(main):002:0> incr 'account', '2014', 'id:n', 1
@@ -1316,7 +1316,7 @@ An optional startRow and stopRow is useful to improve the query performance.If r
 Hbase scan queries with start and end key are much faster because, it doesn’t have to scan everything to get the specified query/filter data.
 Here is tricks-
 
-```
+```text
 create hbase table and populate data-
 
 create 'TS','cf'
@@ -1338,21 +1338,21 @@ use prefix/rowkey filter with regex/substring comparator to set the search condi
 Row keys are sorted(lexical) and data is stored in byte in hbase. The start/stop key helps to avoid the complete table scan and fetch the data from region contains the range value, as(~) is last in ascii table so hbase scan lookup the rows having prefix X~.
 Retrieving data from HBase scan with filter-
 
-```
+```java
 Scan scan = new Scan(Bytes.ToBytes("23989"),Bytes.toBytes("23989~");
 scan.setFilter(...);
 ```
 
 Disable cache at client-
 
-```
+```text
 setCacheBlocks(false)
 and setCaching(0) 
 ```
 
 Get all the row having account number 23989
 
-```
+```java
 import org.apache.hadoop.hbase.filter.CompareFilter
 import org.apache.hadoop.hbase.filter.RowFilter
 import org.apache.hadoop.hbase.filter.SubstringComparator

@@ -20,7 +20,7 @@ A machine image is a single static unit that contains a pre-configured operating
 
 ### First example.json 
 
-```
+```json
 
 {
   "variables": {
@@ -51,7 +51,7 @@ A machine image is a single static unit that contains a pre-configured operating
 
 ### Validate your first example
 
-```
+```text
  #warning: there a packer command in /usr/sbin, so be sure to use the good one :)
  packer validate example.json
  ...
@@ -60,7 +60,7 @@ A machine image is a single static unit that contains a pre-configured operating
 
  ### Build your first image
  
-```
+```bash
 packer build \
     -var 'aws_access_key=YOUR ACCESS KEY' \
     -var 'aws_secret_key=YOUR SECRET KEY' \
@@ -80,7 +80,7 @@ Provisioners use builtin and third-party software to install and configure the m
 
 Here's a little example : 
 
-```
+```json
 {
     "variables": {
         "aws_access_key": "{{env `AWS_ACCESS_KEY_ID`}}",

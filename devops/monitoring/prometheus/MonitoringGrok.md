@@ -24,7 +24,7 @@ The grok exporter doesn't come directly with a docker image, so let's build a sm
 
 First, let's update a bit the config file :
 
-```
+```yaml
 global:
     config_version: 2
 input:
@@ -49,7 +49,7 @@ server:
 
 and let's create the docker image :
 
-```
+```dockerfile
 #For the example I used a centos image, in order to have curl, vi,.... to make small tests in the images.
 FROM centos:7
 
@@ -68,7 +68,7 @@ CMD cd /opt/grok/conf/ ; \
 
 and then, build it :
 
-```
+```bash
   docker build -t grok_exporter:latest . 
 ```
 
@@ -76,7 +76,7 @@ and then, build it :
 
 Now, let's start the monitoring stack.
 
-```
+```yaml
 version: '3.3'
 
 services:
@@ -127,7 +127,7 @@ volumes:
 
 This is another example to expose the number of HTTP request, allowing to simply sort result by clientIp and request path.
 
-```
+```yaml
 global:
     config_version: 2
 #input can be file or stdin,... 
