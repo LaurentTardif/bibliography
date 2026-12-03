@@ -1,4 +1,4 @@
-#Runtime 
+# Runtime 
 
 ## Proxy Support For Chocolatey
 
@@ -14,10 +14,10 @@ or
 
 Steps to help address this:
 
-*    Copy the install.ps1 file locally.
-*    Open a PowerShell command line.
-*    Set the following environment variables - $env:chocolateyProxyLocation (with proxyserver:proxyport), $env:chocolateyProxyUser (if it is a domain account, ensure you have the appropriate domain prefix for the account, e.g. AD\UserName or UserName), and $env:chocolateyProxyPassword with your password.
-*    With that same shell open where the environment variables are set, run the downloaded script to install Chocolatey.
+- Copy the install.ps1 file locally.
+- Open a PowerShell command line.
+- Set the following environment variables - $env:chocolateyProxyLocation (with proxyserver:proxyport), $env:chocolateyProxyUser (if it is a domain account, ensure you have the appropriate domain prefix for the account, e.g. AD\UserName or UserName), and $env:chocolateyProxyPassword with your password.
+- With that same shell open where the environment variables are set, run the downloaded script to install Chocolatey.
 
 In PowerShell, it looks like this:
 
@@ -43,7 +43,7 @@ To access packages.chocolatey.org:
 
     AddTrust External CA Root (File: addtrustexternalcaroot.crt; Thumbprint: 02FAF3E291435468607857694DF5E45B68851868)
 
-###  System Proxy Settings
+### System Proxy Settings
 
 Chocolatey by default already supports system set proxy servers
 
@@ -80,7 +80,7 @@ Running the following commands in 0.9.9.9:
 
 Results in the following items being added to the config file:
 
-###  Explicit Proxy Settings at Runtime
+### Explicit Proxy Settings at Runtime
 
 Starting in 0.10.4, you can pass proxy information at runtime with each command. See https://github.com/chocolatey/choco/issues/1173
 
@@ -106,12 +106,12 @@ Most organizations need a Chocolatey environment that does not access the intern
 
 Chocolatey best practices for organizations / internal use:
 
-*        Set up one or more internal repositories
-*        Bring all external packages you need in and internalize (not cache) any that download anything at runtime
-*        Configure Chocolatey clients for internal use - config and removal of community package repository source
-*        Create packages with resources embedded in the package - this makes for reliable, repeatable use of Chocolatey (the community repository must download at runtime due to being publicly available which means distribution rights, internal use is not subject to distribution rights)
-*        Do not use the community repository. It is not fully reliable due to a required dependence on the internet at runtime.
-*        Learn when new Chocolatey releases are out - register with the release announcements mailing list
+- Set up one or more internal repositories
+- Bring all external packages you need in and internalize (not cache) any that download anything at runtime
+- Configure Chocolatey clients for internal use - config and removal of community package repository source
+- Create packages with resources embedded in the package - this makes for reliable, repeatable use of Chocolatey (the community repository must download at runtime due to being publicly available which means distribution rights, internal use is not subject to distribution rights)
+- Do not use the community repository. It is not fully reliable due to a required dependence on the internet at runtime.
+- Learn when new Chocolatey releases are out - register with the release announcements mailing list
 
 Notes on This Guide
 

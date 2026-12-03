@@ -6,9 +6,9 @@ Cloud Bigtable is exposed to applications through multiple clients, including a 
 
 Cloud Bigtable's powerful back-end servers offer several key advantages over a self-managed HBase installation:
 
-- *Incredible scalability*. Cloud Bigtable scales in direct proportion to the number of machines in your cluster. A self-managed HBase installation has a design bottleneck that limits the performance after a certain QPS is reached. Cloud Bigtable does not have this bottleneck, and so you can scale your cluster up to handle more queries by increasing your machine count.
-- *Simple administration*. Cloud Bigtable handles upgrades and restarts transparently, and it automatically maintains high data durability. No more managing masters, regions, clusters, or nodes; all you need to do is design your table schemas, and Cloud Bigtable will handle the rest for you.
-- *Cluster resizing* without downtime. You can increase the size of your Cloud Bigtable cluster for a few hours to handle a large load, then reduce the cluster's size again all without any downtime. After you change a cluster's size, it typically takes just a few minutes under load for Cloud Bigtable to balance performance across all of the nodes in your cluster.
+- _Incredible scalability_. Cloud Bigtable scales in direct proportion to the number of machines in your cluster. A self-managed HBase installation has a design bottleneck that limits the performance after a certain QPS is reached. Cloud Bigtable does not have this bottleneck, and so you can scale your cluster up to handle more queries by increasing your machine count.
+- _Simple administration_. Cloud Bigtable handles upgrades and restarts transparently, and it automatically maintains high data durability. No more managing masters, regions, clusters, or nodes; all you need to do is design your table schemas, and Cloud Bigtable will handle the rest for you.
+- _Cluster resizing_ without downtime. You can increase the size of your Cloud Bigtable cluster for a few hours to handle a large load, then reduce the cluster's size again all without any downtime. After you change a cluster's size, it typically takes just a few minutes under load for Cloud Bigtable to balance performance across all of the nodes in your cluster.
 
 ## What it's good for
 
@@ -35,9 +35,9 @@ A Cloud Bigtable table with one row for each username.
 
 A few things to notice in this illustration:
 
-- *The table contains one column family*, the follows family. This family contains multiple column qualifiers.
-- *Column qualifiers are used as data*. This design choice takes advantage of the sparseness of Cloud Bigtable tables, and the fact that new column qualifiers can be added on the fly.
-- *The username is used as the row key*. Assuming usernames are evenly spread across the alphabet, data access will be reasonably uniform across the entire table. See "Load balancing" for more details on how Bigtable handles uneven loads, and "Choosing a row key" for more advanced tips on picking a row key.
+- _The table contains one column family_, the follows family. This family contains multiple column qualifiers.
+- _Column qualifiers are used as data_. This design choice takes advantage of the sparseness of Cloud Bigtable tables, and the fact that new column qualifiers can be added on the fly.
+- _The username is used as the row key_. Assuming usernames are evenly spread across the alphabet, data access will be reasonably uniform across the entire table. See "Load balancing" for more details on how Bigtable handles uneven loads, and "Choosing a row key" for more advanced tips on picking a row key.
 
 ## Cloud Bigtable architecture
 
@@ -97,8 +97,8 @@ Deletions also take up extra storage space, at least in the short term, because 
 
 Cloud Bigtable compresses your data automatically using an intelligent algorithm. You cannot configure compression settings for your table. However, it is useful to know how to store data so that it can be compressed efficiently:
 
-- *Random data cannot be compressed as efficiently as patterned data*. Patterned data includes text, such as the page you're reading right now.
-- *Compression works best if identical values are near each other*, either in the same row or in adjoining rows. If you arrange your row keys so that rows with identical chunks of data are next to each other, the data can be compressed efficiently.
+- _Random data cannot be compressed as efficiently as patterned data_. Patterned data includes text, such as the page you're reading right now.
+- _Compression works best if identical values are near each other_, either in the same row or in adjoining rows. If you arrange your row keys so that rows with identical chunks of data are next to each other, the data can be compressed efficiently.
 
 ## Data durability
 

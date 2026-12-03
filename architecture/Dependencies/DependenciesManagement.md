@@ -84,6 +84,7 @@ This fragility (not necessarily known to everyone) shows that it's preferable to
 ## Dependencies Management : Use only strictly necessary dependencies
 
 ### Do not define transitive dependencies if not explicitly used
+
 If an application A uses a dependency B and B uses a dependency C, then dependency C is a transitive dependency for application A. The C dependency should not be defined in the pom of your project. Maven will get it for you.
 
 It is common to find unnecessary dependencies in maven projects. For example, if a batch uses the "spring-boot-starter-web" dependency, it's fair to ask: is the purpose of a batch to expose a REST API or to serve Web content?

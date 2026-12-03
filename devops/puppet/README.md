@@ -23,8 +23,8 @@ A catalog is a document that describes the desired system state for one specific
 
 Puppet configures systems in two stages:
 
-- Compile a catalog.
-- Apply the catalog.
+* Compile a catalog.
+* Apply the catalog.
 
 To compile a catalog, Puppet uses several sources of information. For more info, see the pages on basics of the Puppet language and catalog compilation.
 
@@ -42,9 +42,9 @@ After applying the catalog, the agent sends a report to the Puppet master.
 
 For more information, see:
 
-- Puppet Agent on *nix Systems
-- Puppet Agent on Windows Systems
-- Puppet Server
+* Puppet Agent on *nix Systems
+* Puppet Agent on Windows Systems
+* Puppet Server
 
 ### Communications and security
 
@@ -58,10 +58,10 @@ Puppet includes a built-in certificate authority for managing certificates. Agen
 
 For more information, see:
 
-- A walkthrough of Puppet s HTTPS communications
-- The Puppet master s HTTP API
-- The Puppet master s auth.conf file
-- Background reference on SSL and HTTPS.
+* A walkthrough of Puppet s HTTPS communications
+* The Puppet master s HTTP API
+* The Puppet master s auth.conf file
+* Background reference on SSL and HTTPS.
 
 ### The stand-alone architecture
 
@@ -83,13 +83,13 @@ In general, Puppet apply can do the same things as the combination of Puppet age
 
 If you don t have a preference, you should select the agent/master architecture. If you have questions, considering these trade-offs helps you make your decision.
 
-*    Principle of least privilege. In agent/master Puppet, each agent only gets its own configuration, and is unable to see how other nodes are configured. With Puppet apply, it s impractical to do this, so every node has access to complete knowledge about how your site is configured. Depending on how you re configuring your systems, this can potentially raise the risks of horizontal privilege escalation.
-*    Ease of centralized reporting and inventory. Agents send reports to the Puppet master by default, and the master can be configured with any number of report handlers to pass these on to other services. You can also connect the master to PuppetDB, a powerful tool for querying inventory and activity data. Puppet apply nodes handle their own information, so if you re using PuppetDB or sending reports to another service, each node needs to be configured and authorized to connect to it.
-*    Ease of updating configurations. Only Puppet master servers have the Puppet modules, main manifests, and other data necessary for compiling catalogs. This means that when you need to update your systems  configurations, you only need to update content on one (or a few) master servers. In a decentralized puppet apply deployment, you ll need to sync new configuration code and data to every node.
-*    CPU and memory usage on managed machines. Since Puppet agent doesn t compile its own catalogs, it uses fewer resources on the machines it manages, leaving them with more capacity for their designated tasks.
-*    Need for a dedicated master server. The Puppet master takes on the performance load of compiling all catalogs, and it should usually be a dedicated machine with a fast processor, lots of RAM, and a fast disk. Not everybody wants to (or is able to) allocate that, and Puppet apply can get around the need for it.
-*    Need for good network connectivity. Agents need to be able to reach the Puppet master at a reliable hostname in order to configure themselves. If a system lives in a degraded or isolated network environment, you might want it to be more self-sufficient.
-*    Security overhead. Agents and masters use HTTPS to secure their communications and authenticate each other, and every system involved needs an SSL certificate. Puppet includes a built-in CA to easily manage certificates, but it s even easier to not manage them at all. (Of course, you ll still need to manage security somehow, since you re probably using Rsync or something to update Puppet content on every node.)
+* Principle of least privilege. In agent/master Puppet, each agent only gets its own configuration, and is unable to see how other nodes are configured. With Puppet apply, it s impractical to do this, so every node has access to complete knowledge about how your site is configured. Depending on how you re configuring your systems, this can potentially raise the risks of horizontal privilege escalation.
+* Ease of centralized reporting and inventory. Agents send reports to the Puppet master by default, and the master can be configured with any number of report handlers to pass these on to other services. You can also connect the master to PuppetDB, a powerful tool for querying inventory and activity data. Puppet apply nodes handle their own information, so if you re using PuppetDB or sending reports to another service, each node needs to be configured and authorized to connect to it.
+* Ease of updating configurations. Only Puppet master servers have the Puppet modules, main manifests, and other data necessary for compiling catalogs. This means that when you need to update your systems  configurations, you only need to update content on one (or a few) master servers. In a decentralized puppet apply deployment, you ll need to sync new configuration code and data to every node.
+* CPU and memory usage on managed machines. Since Puppet agent doesn t compile its own catalogs, it uses fewer resources on the machines it manages, leaving them with more capacity for their designated tasks.
+* Need for a dedicated master server. The Puppet master takes on the performance load of compiling all catalogs, and it should usually be a dedicated machine with a fast processor, lots of RAM, and a fast disk. Not everybody wants to (or is able to) allocate that, and Puppet apply can get around the need for it.
+* Need for good network connectivity. Agents need to be able to reach the Puppet master at a reliable hostname in order to configure themselves. If a system lives in a degraded or isolated network environment, you might want it to be more self-sufficient.
+* Security overhead. Agents and masters use HTTPS to secure their communications and authenticate each other, and every system involved needs an SSL certificate. Puppet includes a built-in CA to easily manage certificates, but it s even easier to not manage them at all. (Of course, you ll still need to manage security somehow, since you re probably using Rsync or something to update Puppet content on every node.)
 
 ## HIERA 
 
@@ -97,13 +97,13 @@ Puppet’s strength is in reusable code. Code that serves many needs must be con
 
 Puppet uses Hiera to do two things:
 
-*    Store the configuration data in key-value pairs
-*    Look up what data a particular module needs for a given node during catalog compilation
+* Store the configuration data in key-value pairs
+* Look up what data a particular module needs for a given node during catalog compilation
 
 This is done via:
 
-*    Automatic Parameter Lookup for classes included in the catalog
-*    Explicit lookup calls 
+* Automatic Parameter Lookup for classes included in the catalog
+* Explicit lookup calls 
 
 Hiera’s hierarchical lookups follow a **defaults, with overrides** pattern, meaning you specify common data once, and override it in situations where the default won’t work. Hiera uses Puppet’s facts to specify data sources, so you can structure your overrides to suit your infrastructure. While using facts for this purpose is common, data-sources may well be defined without the use of facts.
 
@@ -183,9 +183,9 @@ Note: By default, datadir refers to the directory named ‘data’ next to the h
 ### Tips for making a good hierarchy
 
 * Make a short hierarchy. Data files will be easier to work with.
-*    Use the roles and profiles method to manage less data in Hiera. Sorting hundreds of class parameters is easier than sorting thousands.
-*    If the built-in facts don’t provide an easy way to represent differences in your infrastructure, make custom facts. For example, create a custom datacenter fact that is based on information particular to your network layout so that each datacenter is uniquely identifiable.
-*    Give each environment – production, test, development – its own hierarchy.
+* Use the roles and profiles method to manage less data in Hiera. Sorting hundreds of class parameters is easier than sorting thousands.
+* If the built-in facts don’t provide an easy way to represent differences in your infrastructure, make custom facts. For example, create a custom datacenter fact that is based on information particular to your network layout so that each datacenter is uniquely identifiable.
+* Give each environment – production, test, development – its own hierarchy.
 
 Related topics: codedir, confdir.
 

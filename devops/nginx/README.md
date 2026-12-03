@@ -4,7 +4,7 @@
 
 Let's start by the directives 
 
-###  Location , with or without /
+### Location , with or without /
 
  If a location is defined by a prefix string that ends with the slash character, and requests are processed by one of proxy_pass, fastcgi_pass, uwsgi_pass, scgi_pass, memcached_pass, or grpc_pass, then the special processing is performed. In response to a request with URI equal to this string, but without the trailing slash, a permanent redirect with the code 301 will be returned to the requested URI with the slash appended. If this is not desired, an exact match of the URI and location could be defined like this:
 
@@ -16,15 +16,12 @@ Let's start by the directives
         proxy_pass http://login.example.com;
     }
 
-	
 ### the IF 
 
 In short, Nginx's "if" block effectively creates a (nested) location block and once the "if" condition matches, only the content handler of the inner location block (i.e., the "if" block) will be executed.
 
 The inner block does not has any content handler, ngx_proxy inherits the content handler (that of ngx_proxy) in the outer scope (see src/http/modules/ngx_http_proxy_module.c:2025).
 Also the config specified by proxy_pass also gets inherited by the inner "if" block (see src/http/modules/ngx_http_proxy_module.c:2015)
-
-	
 
 ### Proxy_pass
 
@@ -36,9 +33,8 @@ the part of a normalized request URI matching the location is replaced by a URI 
 
 ie : 
 	http://oldServer/pathPrefix/secondPartOfPath will redirect to :
-- http://newServer/newPathPrefix/normalized(secondPartOfPath)
-	  
 
+- http://newServer/newPathPrefix/normalized(secondPartOfPath)
 	  
 ### Special case 
 

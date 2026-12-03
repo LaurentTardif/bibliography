@@ -1,14 +1,14 @@
 <!-- vscode-markdown-toc -->
 * 1. [INSTALLATION](#INSTALLATION)
-* 2. [ General Architecture](#GeneralArchitecture)
-	* 2.1. [Template file (TOML) for Resources](#TemplatefileTOMLforResources)
-	* 2.2. [ The ressource file in template](#Theressourcefileintemplate)
-		* 2.2.1. [Template Functions](#TemplateFunctions)
-	* 2.3. [Create the template resource](#Createthetemplateresource)
-	* 2.4. [Create the template](#Createthetemplate)
-	* 2.5. [Advanced Map Traversals](#AdvancedMapTraversals)
-	* 2.6. [Example Usage](#ExampleUsage)
-	* 2.7. [Complex example](#Complexexample)
+* 2. [General Architecture](#GeneralArchitecture)
+  * 2.1. [Template file (TOML) for Resources](#TemplatefileTOMLforResources)
+  * 2.2. [The ressource file in template](#Theressourcefileintemplate)
+    * 2.2.1. [Template Functions](#TemplateFunctions)
+  * 2.3. [Create the template resource](#Createthetemplateresource)
+  * 2.4. [Create the template](#Createthetemplate)
+  * 2.5. [Advanced Map Traversals](#AdvancedMapTraversals)
+  * 2.6. [Example Usage](#ExampleUsage)
+  * 2.7. [Complex example](#Complexexample)
 
 <!-- vscode-markdown-toc-config
 	numbering=true
@@ -16,23 +16,23 @@
 	/vscode-markdown-toc-config -->
 <!-- /vscode-markdown-toc --># CONFD
 
-##  1. <a name='INSTALLATION'></a>INSTALLATION
+## 1. <a name='INSTALLATION'></a>INSTALLATION
 
- * Source : https://github.com/kelseyhightower/confd
+* Source : https://github.com/kelseyhightower/confd
 
-##  2. <a name='GeneralArchitecture'></a> General Architecture
+## 2. <a name='GeneralArchitecture'></a> General Architecture
 
- * confd is a binary that will feed a resource file, from a template, getting information from a key/value store or the environment.
+* confd is a binary that will feed a resource file, from a template, getting information from a key/value store or the environment.
 
-###  2.1. <a name='TemplatefileTOMLforResources'></a>Template file (TOML) for Resources
+### 2.1. <a name='TemplatefileTOMLforResources'></a>Template file (TOML) for Resources
 
 Template resources are written in TOML and define a single template resource. Template resources are stored under the */etc/confd/conf.d* directory by default.
 
 **Required**
 
-- dest (string) - The target file.
-- keys (array of strings) - An array of keys.
-- src (string) - The relative path of a configuration template.
+* dest (string) - The target file.
+* keys (array of strings) - An array of keys.
+* src (string) - The relative path of a configuration template.
 
 **Optional**
 
@@ -60,13 +60,13 @@ Example
 	check_cmd = "/usr/sbin/nginx -t -c {{.src}}"
 	reload_cmd = "/usr/sbin/service nginx restart"
 
-###  2.2. <a name='Theressourcefileintemplate'></a> The ressource file in template
+### 2.2. <a name='Theressourcefileintemplate'></a> The ressource file in template
 
 Templates define a single application configuration template. Templates are stored under the */etc/confd/templates* directory by default.
 
 Templates are written in Go's text/template.
 
-####  2.2.1. <a name='TemplateFunctions'></a>Template Functions
+#### 2.2.1. <a name='TemplateFunctions'></a>Template Functions
 
 **map**
 
@@ -247,7 +247,7 @@ Returns the string representing the decoded base64 value.
 	etcdctl set /services/zookeeper/host1 '{"Id":"host1", "IP":"192.168.10.11"}'
 	etcdctl set /services/zookeeper/host2 '{"Id":"host2", "IP":"192.168.10.12"}'
 
-###  2.3. <a name='Createthetemplateresource'></a>Create the template resource
+### 2.3. <a name='Createthetemplateresource'></a>Create the template resource
 
 	[template]
 	src = "services.conf.tmpl"
@@ -256,7 +256,7 @@ Returns the string representing the decoded base64 value.
 		"/services/zookeeper/"
 	]
 
-###  2.4. <a name='Createthetemplate'></a>Create the template
+### 2.4. <a name='Createthetemplate'></a>Create the template
 
 	{{range gets "/services/zookeeper/*"}}
 	{{$data := json .Value}}
@@ -264,7 +264,7 @@ Returns the string representing the decoded base64 value.
 		ip: {{$data.IP}}
 	{{end}}
 
-###  2.5. <a name='AdvancedMapTraversals'></a>Advanced Map Traversals
+### 2.5. <a name='AdvancedMapTraversals'></a>Advanced Map Traversals
 
 Once you have parsed the JSON, it is possible to traverse it with normal Go template functions such as index.
 
@@ -346,7 +346,7 @@ Alias for the strconv.Atoi function.
 
 	{{seq 1 (atoi (getv "/count"))}}
 
-###  2.6. <a name='ExampleUsage'></a>Example Usage
+### 2.6. <a name='ExampleUsage'></a>Example Usage
 
 	etcdctl set /nginx/domain 'example.com'
 	etcdctl set /nginx/root '/var/www/example_dotcom'
@@ -407,7 +407,7 @@ Alias for the strconv.Atoi function.
 		}
 	}
 
-###  2.7. <a name='Complexexample'></a>Complex example
+### 2.7. <a name='Complexexample'></a>Complex example
 
 This examples show how to use a combination of the templates functions to do nested iteration.
 	Add keys to etcd

@@ -82,6 +82,7 @@ docker run docker-whale
 ```
 
   _______________________________________
+
 / On Monday mornings I am dedicated to  \
 | the proposition that all men are      |
 | created jerks.                        |
@@ -89,6 +90,7 @@ docker run docker-whale
 | -- H. Allen Smith, "Let the Crabgrass |
 \ Grow"                                 /
  ---------------------------------------
+
     \
      \
       \
@@ -96,6 +98,7 @@ docker run docker-whale
               ## ## ##       ==
            ## ## ## ##      ===
        /""""""""""""""""___/ ===
+
   ~~~ {~~ ~~~~ ~~~ ~~~~ ~~ ~ /  ===- ~~~
        \______ o          __/
         \    \        __/

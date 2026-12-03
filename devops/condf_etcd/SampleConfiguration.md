@@ -2,42 +2,42 @@ Table of content
 <!-- vscode-markdown-toc -->
 * 1. [How to Configure an application](#HowtoConfigureanapplication)
 * 2. [Simple running application](#Simplerunningapplication)
-	* 2.1. [Initial script](#Initialscript)
-	* 2.2. [Extracting variables](#Extractingvariables)
-	* 2.3. [Creating configuration file](#Creatingconfigurationfile)
+  * 2.1. [Initial script](#Initialscript)
+  * 2.2. [Extracting variables](#Extractingvariables)
+  * 2.3. [Creating configuration file](#Creatingconfigurationfile)
 * 3. [Using confd to feed the configuration file](#Usingconfdtofeedtheconfigurationfile)
-	* 3.1. [First create the template for the resource](#Firstcreatethetemplatefortheresource)
-	* 3.2. [Create the template configuration file to be used](#Createthetemplateconfigurationfiletobeused)
-	* 3.3. [Feeding the configuration file with confd](#Feedingtheconfigurationfilewithconfd)
-	* 3.4. [Going further with confd](#Goingfurtherwithconfd)
-		* 3.4.1. [ building conditional step](#buildingconditionalstep)
-		* 3.4.2. [Using the range functionnality](#Usingtherangefunctionnality)
-	* 3.5. [do the same for the authentification methodhod](#dothesamefortheauthentificationmethodhod)
+  * 3.1. [First create the template for the resource](#Firstcreatethetemplatefortheresource)
+  * 3.2. [Create the template configuration file to be used](#Createthetemplateconfigurationfiletobeused)
+  * 3.3. [Feeding the configuration file with confd](#Feedingtheconfigurationfilewithconfd)
+  * 3.4. [Going further with confd](#Goingfurtherwithconfd)
+    * 3.4.1. [building conditional step](#buildingconditionalstep)
+    * 3.4.2. [Using the range functionnality](#Usingtherangefunctionnality)
+  * 3.5. [do the same for the authentification methodhod](#dothesamefortheauthentificationmethodhod)
 * 4. [Using etcd](#Usingetcd)
-	* 4.1. [First, linking etcd and confd](#Firstlinkingetcdandconfd)
-	* 4.2. [updating the configuration template](#updatingtheconfigurationtemplate)
-	* 4.3. [Updating the resource file](#Updatingtheresourcefile)
-	* 4.4. [Setting values in etcd](#Settingvaluesinetcd)
-	* 4.5. [Intermediate conclusion](#Intermediateconclusion)
+  * 4.1. [First, linking etcd and confd](#Firstlinkingetcdandconfd)
+  * 4.2. [updating the configuration template](#updatingtheconfigurationtemplate)
+  * 4.3. [Updating the resource file](#Updatingtheresourcefile)
+  * 4.4. [Setting values in etcd](#Settingvaluesinetcd)
+  * 4.5. [Intermediate conclusion](#Intermediateconclusion)
 * 5. [Use it with docker](#Useitwithdocker)
-	* 5.1. [Simple way](#Simpleway)
-		* 5.1.1. [  Let remove a configuration](#Letremoveaconfiguration)
-		* 5.1.2. [Build it and run it](#Builditandrunit)
-	* 5.2. [Now, let's do it with etcd and confd²](#Nowletsdoitwithetcdandconfd)
-		* 5.2.1. [Adding ETC / CONFD to the image](#AddingETCCONFDtotheimage)
-		* 5.2.2. [Let's run it](#Letsrunit)
-	* 5.3. [To go further in this way.](#Togofurtherinthisway.)
-	* 5.4. [Some docker /Containers  comments](#SomedockerContainerscomments)
-		* 5.4.1. [General idea](#Generalidea)
-		* 5.4.2. [Using dcoker compose to prepare the side-car container and the volume to share the data](#Usingdcokercomposetopreparetheside-carcontainerandthevolumetosharethedata)
-		* 5.4.3. [Using a side-car container and docker compose.](#Usingaside-carcontaineranddockercompose.)
-		* 5.4.4. [Using a volume](#Usingavolume)
-	* 5.5. [Let mixed this approach with using the flexibility of environment variables](#Letmixedthisapproachwithusingtheflexibilityofenvironmentvariables)
-	* 5.6. [Conclusion on this approach.](#Conclusiononthisapproach.)
+  * 5.1. [Simple way](#Simpleway)
+    * 5.1.1. [Let remove a configuration](#Letremoveaconfiguration)
+    * 5.1.2. [Build it and run it](#Builditandrunit)
+  * 5.2. [Now, let's do it with etcd and confd²](#Nowletsdoitwithetcdandconfd)
+    * 5.2.1. [Adding ETC / CONFD to the image](#AddingETCCONFDtotheimage)
+    * 5.2.2. [Let's run it](#Letsrunit)
+  * 5.3. [To go further in this way.](#Togofurtherinthisway.)
+  * 5.4. [Some docker /Containers  comments](#SomedockerContainerscomments)
+    * 5.4.1. [General idea](#Generalidea)
+    * 5.4.2. [Using dcoker compose to prepare the side-car container and the volume to share the data](#Usingdcokercomposetopreparetheside-carcontainerandthevolumetosharethedata)
+    * 5.4.3. [Using a side-car container and docker compose.](#Usingaside-carcontaineranddockercompose.)
+    * 5.4.4. [Using a volume](#Usingavolume)
+  * 5.5. [Let mixed this approach with using the flexibility of environment variables](#Letmixedthisapproachwithusingtheflexibilityofenvironmentvariables)
+  * 5.6. [Conclusion on this approach.](#Conclusiononthisapproach.)
 * 6. [Docker App](#DockerApp)
-	* 6.1. [First, initialisation of the docker app from the compose file](#Firstinitialisationofthedockerappfromthecomposefile)
-	* 6.2. [Render it](#Renderit)
-	* 6.3. [extracting variables in a settings file specific per environment](#extractingvariablesinasettingsfilespecificperenvironment)
+  * 6.1. [First, initialisation of the docker app from the compose file](#Firstinitialisationofthedockerappfromthecomposefile)
+  * 6.2. [Render it](#Renderit)
+  * 6.3. [extracting variables in a settings file specific per environment](#extractingvariablesinasettingsfilespecificperenvironment)
 * 7. [Conclusion](#Conclusion)
 * 8. [Useful links](#Usefullinks)
 
@@ -49,13 +49,13 @@ Table of content
 
 # How to move your configuration files to template
 
-##  1. <a name='HowtoConfigureanapplication'></a>How to Configure an application
+## 1. <a name='HowtoConfigureanapplication'></a>How to Configure an application
 
 There is *many reason*  why we need to configure application. Among the most common we can say :
-- configure some **access informations** (jdbc pool, web service access, .... )
-- configure some **behaviors** : feature enable / disable
-- configure some **system parameters** depending of the system : memory, thread number, pool size, ....
-- configure some **environement parameters** : prod / QA / DEV like security certifacts, ...
+* configure some **access informations** (jdbc pool, web service access, .... )
+* configure some **behaviors** : feature enable / disable
+* configure some **system parameters** depending of the system : memory, thread number, pool size, ....
+* configure some **environement parameters** : prod / QA / DEV like security certifacts, ...
 
 We used to store all these informations in some configuration files or a relationnal databes.
 When moving these applications to containers (docker or other) we face some challenges.
@@ -72,16 +72,17 @@ This approach will fit pretty well for most of the configuration fields. For som
 
 > Note : If you plan to move to K8S, simple replace the docker compose section by using the k8S POD & service mechanism.
 
-##  2. <a name='Simplerunningapplication'></a>Simple running application
+## 2. <a name='Simplerunningapplication'></a>Simple running application
 
 The objective of this tutorial is to migrate from an old fashion hard coded script,to a docker image, where we can customized easily the message displayed.
 
 This will be done in several baby step :
- * Extract variables from the script
- * Create a configuration files
- * Create a template for the configuration file
 
-###  2.1. <a name='Initialscript'></a>Initial script
+* Extract variables from the script
+* Create a configuration files
+* Create a template for the configuration file
+
+### 2.1. <a name='Initialscript'></a>Initial script
 
 Let's start with a simple application (a bash script) that display a text.
 This text is hard coded in the script.
@@ -98,7 +99,7 @@ Without too many surpise, if I run the script i'll have the following output :
 	Hello Luke !
 	I am your Daddy
 
-###  2.2. <a name='Extractingvariables'></a>Extracting variables
+### 2.2. <a name='Extractingvariables'></a>Extracting variables
 
 The first step, is to extract the values displayed to make it easier to change.
 
@@ -115,7 +116,7 @@ The new version of the script is now :
 
 >TIP : Of course at any step you'll be able to run the tests or the application to ensure non regression.
 
-###  2.3. <a name='Creatingconfigurationfile'></a>Creating configuration file
+### 2.3. <a name='Creatingconfigurationfile'></a>Creating configuration file
 
  > **First step, simple extraction**
 
@@ -175,7 +176,7 @@ Now, I'm deleting my configuration file, and run again the script
 If I'm defining some variables in the shell
 
 	> export SUBJECT="Louis"
-- ./myScript.sh
+* ./myScript.sh
 	> myScript.conf: Aucun fichier ou dossier de ce type
 
 	Hello Xtof !
@@ -183,7 +184,7 @@ If I'm defining some variables in the shell
 
 So, this extract step, not so expensive, will give me flexibilty and robustness.
 
-##  3. <a name='Usingconfdtofeedtheconfigurationfile'></a>Using confd to feed the configuration file
+## 3. <a name='Usingconfdtofeedtheconfigurationfile'></a>Using confd to feed the configuration file
 
 We will not cover how to install and configure confd. It's pretty simple and lot of informations can be found here (https://github.com/kelseyhightower/confd).
 
@@ -191,7 +192,7 @@ We will not cover how to install and configure confd. It's pretty simple and lot
 
 To make if work with confd, I will create : a cofiguration file template, and fill it with confd.
 
-###  3.1. <a name='Firstcreatethetemplatefortheresource'></a>First create the template for the resource
+### 3.1. <a name='Firstcreatethetemplatefortheresource'></a>First create the template for the resource
 
 The resource is describe in a file located in the */etc/confd/conf.d* directory by default.
 
@@ -207,7 +208,7 @@ Let create the file myScript.conf.toml
 	check_cmd = "cat {.src}}"
 	reload_cmd = "echo reloaded"
 
-###  3.2. <a name='Createthetemplateconfigurationfiletobeused'></a>Create the template configuration file to be used
+### 3.2. <a name='Createthetemplateconfigurationfiletobeused'></a>Create the template configuration file to be used
 
 The full filename is : /etc/confd/templates/myScript.conf.tmpl
 
@@ -217,7 +218,7 @@ The full filename is : /etc/confd/templates/myScript.conf.tmpl
 	VERB={{getv "VERB" "default_value_VERB"}}
 	PARENT_RELATIONSHIP={{getenv "PARENT_RELATIONSHIP" "default_value_PARENT"}}
 
-###  3.3. <a name='Feedingtheconfigurationfilewithconfd'></a>Feeding the configuration file with confd
+### 3.3. <a name='Feedingtheconfigurationfilewithconfd'></a>Feeding the configuration file with confd
 
 First, let's define some environment variables as confd will use it (I'm using getenv)
 
@@ -246,15 +247,15 @@ Now, let's run the script
 > From this point, we can start to put this logic in a docker file, and we have images than we can easily configure.
 But we'll go a bit further and we are going to use ETCD as key values store to provide values to confd.
 
-###  3.4. <a name='Goingfurtherwithconfd'></a>Going further with confd
+### 3.4. <a name='Goingfurtherwithconfd'></a>Going further with confd
 
-####  3.4.1. <a name='buildingconditionalstep'></a> building conditional step
+#### 3.4.1. <a name='buildingconditionalstep'></a> building conditional step
 
 The confd syntax is a go template, so you can use the if then else syntax.
 
 	{{if getenv "DUDE"}}  DUDE exist {{else}} DUDE n'existe pas {{end}}
 
-####  3.4.2. <a name='Usingtherangefunctionnality'></a>Using the range functionnality
+#### 3.4.2. <a name='Usingtherangefunctionnality'></a>Using the range functionnality
 
 Often, you have a set of blocks that depends of the environment. A standard example, is the ldap servers definition in an apache configuration file. In dev you may have only the entreprise ldap, and in production you may have several.
 To deals with such situation a way is to use the range functionnality
@@ -285,7 +286,8 @@ Secondly, let's define the template :
 			# and then, we got the value for this variable in the etcd server
 			{{ $ip := printf "/myScript/services/ldap/%s/IP" $ldapname }} <IP> {{getv $ip  }} </IP>
 
-###  3.5. <a name='dothesamefortheauthentificationmethodhod'></a>do the same for the authentification methodhod
+### 3.5. <a name='dothesamefortheauthentificationmethodhod'></a>do the same for the authentification methodhod
+
 			{{ $method := printf "/myScript/services/ldap/%s/authent" $ldapname }} <Authent medod>   {{getv $method}} </Authent_method>
 		<ldap/>
 	{{end}}
@@ -310,9 +312,9 @@ Secondly, let's define the template :
 		<Authent medod>   password </Authent_method>
 	<ldap/>
 
-##  4. <a name='Usingetcd'></a>Using etcd
+## 4. <a name='Usingetcd'></a>Using etcd
 
-###  4.1. <a name='Firstlinkingetcdandconfd'></a>First, linking etcd and confd
+### 4.1. <a name='Firstlinkingetcdandconfd'></a>First, linking etcd and confd
 
 Updating the confd configuration file : **/etc/confd/confd.toml**
 
@@ -328,7 +330,7 @@ Updating the confd configuration file : **/etc/confd/confd.toml**
 
 > Please note the **prefix**, that will allow me to isolate the environments
 
-###  4.2. <a name='updatingtheconfigurationtemplate'></a>updating the configuration template
+### 4.2. <a name='updatingtheconfigurationtemplate'></a>updating the configuration template
 
 The file is located at : /etc/confd/templates/myScript.conf.tmpl
 
@@ -340,7 +342,7 @@ The file is located at : /etc/confd/templates/myScript.conf.tmpl
 
 > Note the **prefix**, it will allow to isolate key per application easily in the etcd
 
-###  4.3. <a name='Updatingtheresourcefile'></a>Updating the resource file
+### 4.3. <a name='Updatingtheresourcefile'></a>Updating the resource file
 
 **/etc/confd/conf.d/myScript.conf.toml**
 
@@ -356,7 +358,7 @@ The file is located at : /etc/confd/templates/myScript.conf.tmpl
 
 Please note the *keys* section allowing to get the keys from etcd.
 
-###  4.4. <a name='Settingvaluesinetcd'></a>Setting values in etcd
+### 4.4. <a name='Settingvaluesinetcd'></a>Setting values in etcd
 
 	etcdctl set "/dev/myScript/DUDE" BETTY
 	etcdctl set "/dev/myScript/SUBJECT" Raphael
@@ -375,9 +377,9 @@ and then , we can now run the script and get the following output
 > Now, we have a template mechanism set up. This mechanism allow to get values from a key store server.
 It will allow to define different values  according to the environment (dev, integration, QA, prod, ...).
 
-##  5. <a name='Useitwithdocker'></a>Use it with docker
+## 5. <a name='Useitwithdocker'></a>Use it with docker
 
-###  5.1. <a name='Simpleway'></a>Simple way
+### 5.1. <a name='Simpleway'></a>Simple way
 
 Let's do a simple docker file to see how it works
 
@@ -391,7 +393,7 @@ Dockerfile :
 
 	CMD /tmp/myScript.sh
 
-####  5.1.1. <a name='Letremoveaconfiguration'></a>  Let remove a configuration
+#### 5.1.1. <a name='Letremoveaconfiguration'></a>  Let remove a configuration
 
 myScript.conf :
 
@@ -399,7 +401,7 @@ myScript.conf :
 	VERB=is
 	PARENT_RELATIONSHIP=brother
 
-####  5.1.2. <a name='Builditandrunit'></a>Build it and run it
+#### 5.1.2. <a name='Builditandrunit'></a>Build it and run it
 
 	sudo docker build .
 	Sending build context to Docker daemon  5.859MB
@@ -432,9 +434,9 @@ From this point, i can configure easily my container by passing arguments at run
 
 There are several limitations to such approachs. Mainly it's difficult to maintain if you have many configuration to pass (btw, it's bad anyway), or to maintain consistency among all environments.
 
-###  5.2. <a name='Nowletsdoitwithetcdandconfd'></a>Now, let's do it with etcd and confd²
+### 5.2. <a name='Nowletsdoitwithetcdandconfd'></a>Now, let's do it with etcd and confd²
 
-####  5.2.1. <a name='AddingETCCONFDtotheimage'></a>Adding ETC / CONFD to the image
+#### 5.2.1. <a name='AddingETCCONFDtotheimage'></a>Adding ETC / CONFD to the image
 
 	ARG UBUNTU_VERSION=18.04
 	FROM ubuntu:${UBUNTU_VERSION}
@@ -445,9 +447,9 @@ There are several limitations to such approachs. Mainly it's difficult to mainta
 	ADD conf/myScript.conf.tmpl /etc/confd/templates/myScript.conf.tmpl
 	ADD myScript.sh /tmp/myScript.sh
 
-- CMD /tmp/confd -onetime -backend etcd  && cat /tmp/myScript.conf && /tmp/myScript.sh
+* CMD /tmp/confd -onetime -backend etcd  && cat /tmp/myScript.conf && /tmp/myScript.sh
 
-####  5.2.2. <a name='Letsrunit'></a>Let's run it
+#### 5.2.2. <a name='Letsrunit'></a>Let's run it
 
 I need to allow my container to access my host, in order to use the ETCD server on it .... (that's for demo purpose)
 
@@ -467,13 +469,13 @@ And then, the output of the script.
 
 Every thing is fine.
 
-###  5.3. <a name='Togofurtherinthisway.'></a>To go further in this way.
+### 5.3. <a name='Togofurtherinthisway.'></a>To go further in this way.
 
 In order to go further, you should not run confd in "once" mode, but in "watch" mode. It will automatically call the reload on your application if the config file change due to some new values in etcd.
 
 IF your configuration is not changing, you can use a multi stage build, to avoid having confd in your final image [Multi stage buil](	https://docs.docker.com/develop/develop-images/multistage-build/)
 
-###  5.4. <a name='SomedockerContainerscomments'></a>Some docker /Containers  comments
+### 5.4. <a name='SomedockerContainerscomments'></a>Some docker /Containers  comments
 
 From a containers point of view, this is not perfect. Indeed, in the image we have two processes running: the confd daemon and the application itsfelf.
 We may have some situation where the confd daemon die, and nobody spot it. So you may expect your configuration to change, but nothing happen.
@@ -482,7 +484,7 @@ A better way to do it, it's to have a side-car container with the confd daemon, 
 
 Note : you can use this approach without confd to inject your configuration in your container.
 
-####  5.4.1. <a name='Generalidea'></a>General idea
+#### 5.4.1. <a name='Generalidea'></a>General idea
 
 The key idea is to do something like
 
@@ -509,7 +511,7 @@ Output :
 	Hello BETTY !
 	RAPHAEL is your brother
 
-####  5.4.2. <a name='Usingdcokercomposetopreparetheside-carcontainerandthevolumetosharethedata'></a>Using doker compose to prepare the side-car container and the volume to share the data
+#### 5.4.2. <a name='Usingdcokercomposetopreparetheside-carcontainerandthevolumetosharethedata'></a>Using doker compose to prepare the side-car container and the volume to share the data
 
 First, create a simple docker-compose.yml file
 
@@ -534,7 +536,7 @@ And then run *docker-compose -f docker-compose.yml up
 
 	bin_script_1 exited with code 0
 
-####  5.4.3. <a name='Usingaside-carcontaineranddockercompose.'></a>Using a side-car container and docker compose.
+#### 5.4.3. <a name='Usingaside-carcontaineranddockercompose.'></a>Using a side-car container and docker compose.
 
 Now, let's do it with a real side car container
 
@@ -591,7 +593,7 @@ Now, if i'm running *docker-compose -f docker-compose.yml up* it will output :
 
 We can noticed the generation time of the configuration file used by the container 'script_1'
 
-####  5.4.4. <a name='Usingavolume'></a>Using a volume
+#### 5.4.4. <a name='Usingavolume'></a>Using a volume
 
 The new docker compose is :
 (note : i'm using the 3.3 syntax for volume)
@@ -616,7 +618,7 @@ The new docker compose is :
 				  source: mydata
 				  target: /tmp
 
-- network_mode: host
+* network_mode: host
 
 The output is :
 
@@ -638,7 +640,7 @@ The output is :
 	script_1  | Hello BETTY !
 	script_1  | RAPHAEL is your brother
 
-###  5.5. <a name='Letmixedthisapproachwithusingtheflexibilityofenvironmentvariables'></a>Let mixed this approach with using the flexibility of environment variables
+### 5.5. <a name='Letmixedthisapproachwithusingtheflexibilityofenvironmentvariables'></a>Let mixed this approach with using the flexibility of environment variables
 
 I'm changing a little bit my script to read first the environment variable, else the value got in the config file, if nothing found in the two first attempt, it will set a default value.
 
@@ -703,25 +705,26 @@ Now, a run of these images will give :
 
 In this case, the variable in the docker compose file is not critical, but the value may differ from one environment to another one. So, it's not perfet.
 
-###  5.6. <a name='Conclusiononthisapproach.'></a>Conclusion on this approach.
+### 5.6. <a name='Conclusiononthisapproach.'></a>Conclusion on this approach.
 
 This approach feet pretty well for old fashion application, with a static configuration file.
 In general I will encourage to avoid duplication :
- - several docker file (prod/QA/DEV) is a duplication
- - several compose file is a duplication
+
+* several docker file (prod/QA/DEV) is a duplication
+* several compose file is a duplication
 ....
 
 So, in this first part, I've avoid duplication by using the dev/prod/QA prefix in the variables defined in etcd, and by using the same image all over the environments.
 
 An other way to avoid this duplicatoin is to use docker-app. Let's see it quickly.
 
-##  6. <a name='DockerApp'></a>Docker App
+## 6. <a name='DockerApp'></a>Docker App
 
 You can have more information here : https://github.com/docker/app
 
 The objective is to make easier to maintain the environment value for the different environments.
 
-###  6.1. <a name='Firstinitialisationofthedockerappfromthecomposefile'></a>First, initialisation of the docker app from the compose file
+### 6.1. <a name='Firstinitialisationofthedockerappfromthecomposefile'></a>First, initialisation of the docker app from the compose file
 
 	docker-app init --single-file myScript
 
@@ -776,7 +779,7 @@ Note : i've manually extract the variable : PARENT_RELATIONSHIP_COMPOSE in the s
 	# This section contains the default values for your application settings.
 	PARENT_RELATIONSHIP_COMPOSE: father in law
 
-###  6.2. <a name='Renderit'></a>Render it
+### 6.2. <a name='Renderit'></a>Render it
 
 Now, let render it to generate the compose file automatically
 
@@ -806,7 +809,7 @@ Now, let render it to generate the compose file automatically
 
 So, that's good, at this point i'm able to generate my compose file from the template.
 
-###  6.3. <a name='extractingvariablesinasettingsfilespecificperenvironment'></a>extracting variables in a settings file specific per environment
+### 6.3. <a name='extractingvariablesinasettingsfilespecificperenvironment'></a>extracting variables in a settings file specific per environment
 
 the new myScript.dockerApp is :
 
@@ -897,7 +900,7 @@ For the production
 	volumes:
 		mydata: {}
 
-##  7. <a name='Conclusion'></a>Conclusion
+## 7. <a name='Conclusion'></a>Conclusion
 
 We have mixed several approach, static and dynamic configuration. USing a key value store and  environment variables.
 
@@ -905,7 +908,7 @@ Depending of your situation one, the other or both approache can fit. So use the
 
 Have a nice day
 
-##  8. <a name='Usefullinks'></a>Useful links
+## 8. <a name='Usefullinks'></a>Useful links
 
- * https://docs.docker.com/compose/compose-file/
- * https://docs.docker.com/storage/volumes/#create-and-manage-volumes
+* https://docs.docker.com/compose/compose-file/
+* https://docs.docker.com/storage/volumes/#create-and-manage-volumes

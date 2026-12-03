@@ -8,7 +8,7 @@ From
 - http://www.tecmint.com/install-nagios-in-linux/
 - https://www.server-world.info/en/note?os=CentOS_7&p=nagios
 
- *
+*
 
 ## Global architecture
 

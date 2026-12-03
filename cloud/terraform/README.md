@@ -53,7 +53,8 @@ Note : for some strange reason i need to create the resource group, add the appl
 
 **Integration ENV**
 
- # Configure the Microsoft Azure Provider
+# Configure the Microsoft Azure Provider
+
  provider "azurerm" {
   subscription_id = "XX"
   client_id       = "XX"
@@ -61,13 +62,15 @@ Note : for some strange reason i need to create the resource group, add the appl
   tenant_id       = "XX"
  }
 
- # Create a resource group
+# Create a resource group
+
  resource "azurerm_resource_group" "B0006_CRP_teraform_INT" {
    name     = "B0006_CRP_teraform_INT"
    location = "westeurope"
  }
 
- # Create a virtual network in the web_servers resource group
+# Create a virtual network in the web_servers resource group
+
  resource "azurerm_virtual_network" "teraform_INT" {
    name                = "teraform_INT_virtualNetwork"
    address_space       = ["10.0.0.0/16"]

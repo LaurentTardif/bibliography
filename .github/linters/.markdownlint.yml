@@ -15,3 +15,25 @@ MD034: false  # bare URLs allowed
 MD036: false  # bold used as a block caption
 MD040: false  # fenced code without a language allowed
 MD041: false  # first line need not be a heading
+
+# Structural variance kept from the original AsciiDoc/Maven Site content.
+# Most issues were auto-corrected (markdownlint --fix); these residual rules
+# fire on legacy shell sessions, ASCII output and bracket-notation text.
+MD003: false  # mix of atx and a few setext headings
+MD004: false  # bullet marker style not uniform
+MD007: false  # nested list indentation varies
+MD019: false  # several spaces after # in a few headings
+MD028: false  # blank lines inside blockquotes
+MD029: false  # ordered-list numbering style varies
+MD032: false  # lists not always surrounded by blank lines
+MD046: false  # mix of indented and fenced code blocks
+MD048: false  # tilde sequences inside ASCII art read as code fences
+MD049: false  # emphasis marker style not uniform
+MD051: false  # TOC anchors use <a name=...> not heading slugs
+MD052: false  # bracket notation like [key][field] is text, not a link ref
+
+# Newer markdownlint rules (not in super-linter@v4, kept off for forward-compat):
+MD055: false  # table pipe style not uniform
+MD056: false  # table column count varies in legacy tables
+MD059: false  # link text need not be fully descriptive
+MD060: false  # table column alignment style not uniform

@@ -13,7 +13,7 @@ Version control is well-supported by the Puppet ecosystem. It is possible to use
 Using version control helps in opening up of lot of additional possibilities with puppet, like better tracking of changes, testing your Puppet manifests in an isolated environment, promoting your configuration from environment to environment, etc. Version control even provides a free backup for your configuration code.
 By making a use of a collaboration tool like Github or Bitbucket, you and your team can easily revise each of the changes separately before they are applied. This results in much better, more sustainable Puppet code. Placing all your Puppet files under version control is counted as one of the best Puppet practice and whenever you are ready to **deploy** any kind of changes to your Puppetmaster, you just have to sync the working copy on the server with the code in the version control repository.
  
-###  Make use of Environments:
+### Make use of Environments:
 
 Environments are isolated groups of Puppet agent s nodes. A Puppet master server can serve each environment with completely different main manifests and module paths. Puppet has this concept of Environment that helps in applying your configuration changes on less critical servers first and after the changes has been tested and ready, then promoting those changes to production. This frees you to use different versions of the same modules for different populations of nodes, which is useful for testing changes to your Puppet code before implementing them on production machines.
 Staging and production are two Puppet environments that are used where Staging environment is used at an initial provisioning of a server to all pre-production boxes and production servers make use of the Production environment. Both environments are tied to a specific branch in Git repository i.e., **master** branch in Git is production and **staging** branch is staging.
@@ -27,7 +27,7 @@ To reduce the risk of problems, you can use Puppet s agent in **dry run** mode (
 
 By making use of this practice you will be able to see the difference for all files that would modify as well as validate things according to your expectation. It will help Puppet agent to only show what it would do, not what it did.
  
-###  Managing Puppet modules with librarian-puppet:
+### Managing Puppet modules with librarian-puppet:
  
 Handling module dependencies can sometimes become a source of worries, especially when several numbers of people are working on Puppet code and each one demand to test it on their own computer. Librarian-puppet is a bundler for your puppet infrastructure that helps in providing sanity to the process by automatically managing your module dependencies.
 Librarian-puppet manages your modules/ directory based on your **Puppetfile**. The tool will install, update or remove modules automatically when you run it, always matching what s specified in the Puppetfile. Your Puppetfile becomes the authoritative source for what modules you require and at what version, tag or branch.
@@ -97,8 +97,8 @@ Do NOT do Hiera lookups in your component modules!
 
 This is something that s really only RECENTLY been pushed. When Hiera was released, we quickly recognized that it would be the answer to quite a few problems in Puppet. In the rush to adopt Hiera, many people started adding Hiera calls to their modules, and suddenly you had ‘Hiera-compatible  modules out there. This caused all kinds of compatibility problems, and it was largely because there wasn t a better module structure and workflow by which to integrate Hiera. The pattern that I ll be pushing DOES INDEED use Hiera, BUT it confines all Hiera calls to a higher-level wrapper class we call a ‘profile . The reasons for NOT using Hiera in your module are:
 
-*    By doing Hiera calls at a higher level, you have a greater visibility on exactly what parameters were set by Hiera and which were set explicitly or by default values.
-*    By doing Hiera calls elsewhere, your module is backwards-compatible for those folks who are NOT using Hiera
+* By doing Hiera calls at a higher level, you have a greater visibility on exactly what parameters were set by Hiera and which were set explicitly or by default values.
+* By doing Hiera calls elsewhere, your module is backwards-compatible for those folks who are NOT using Hiera
 
 Remember – your module should just accept a value and use it somewhere. Don t get TOO smart with your component module – leave the logic for other places.
 Keep your component modules generic
@@ -111,14 +111,14 @@ Store your modules in version control
 
 This should go without saying, but your modules should be stored in version control (a la git, svn, hg, whatever). We tend to prefer git due to its lightweight branching and merging (most of our tooling and solutions will use git because we re big git users), but you re free to use whatever you want. The bigger question is HOW to store your modules in version control. There are usually two schools of thought:
 
-*    One repository per module
-*    All modules in a single repository
+* One repository per module
+* All modules in a single repository
 
 Each model has its pros and cons, but we tend to recommend one module per repository for the following reasons:
 
-*    Individual repos mean individual module development histories
-*    Most VCS solutions don t have per-folder ACLs for a single repositories; having multiple repos allows per-module security settings.
-*    With the one-repository-per-module solution, modules you pull down from the Forge (or Github) must be committed to your repo. Having multiple repositories for each module allow you to keep everything separate
+* Individual repos mean individual module development histories
+* Most VCS solutions don t have per-folder ACLs for a single repositories; having multiple repos allows per-module security settings.
+* With the one-repository-per-module solution, modules you pull down from the Forge (or Github) must be committed to your repo. Having multiple repositories for each module allow you to keep everything separate
 
 NOTE: This becomes important in the third blog post in the series when we talk about moving changes to each Puppet Environment, but it s important to introduce it NOW as a ‘best practice . If you use our recommended module/environment solution, then one-module-per-repo is the best practice. If you DON T use our solution, then the single repository per for all modules will STILL work, but you ll have to manage the above issues. Also note that even if you currently have every module in a single repository, you can STILL use our solution in part 3 of the series (you ll just need to perform a couple of steps to conform).
 
@@ -126,9 +126,6 @@ NOTE: This becomes important in the third blog post in the series when we talk a
 
 In general, ‘best practices  are only recommended if they fit into your organizational workflow. The best and worst part of Puppet is that it s infinitely customizable, so ‘best practices  will invariably be left wanting for a certain subset of the community. As always, take what I say under consideration; it s quite possible that I could be entirely full of shit.
 
-	
-	
-	
 ### Part 2: Roles and profiles. 
 
 	You should be able to classify a node with just a single role, Gary says, and include profiles in roles. There s a lot of specific advice in this post on using roles & profiles to classify servers, including how to distinguish two machines that are very similar, but not the same.
@@ -242,8 +239,8 @@ Does THIS work? Nope! Puppet raises a compilation error because a class was decl
 
 So wait – why did I spend all this time explaining why the parameterized class syntax is more dangerous than the include function ONLY to recommend its use in profiles? For two reasons:
 
-*    We need to use it to pass parameters to classes
-*    We re wrapping its use in a class that we can IN TURN declare with the include function
+* We need to use it to pass parameters to classes
+* We re wrapping its use in a class that we can IN TURN declare with the include function
 
 Yes, we can get the best of BOTH worlds, the ability to pass parameters and the use of our pal the include function, with this wrapper class. We ll see the latter usage when we come to roles, but for now let s focus on passing parameter values.
 
@@ -297,11 +294,11 @@ Review: what does this get you?
 
 Let s walk through every level of this setup from the top to the bottom and see what it gets you. Every node is classified to a single role, and, for the most part, that classification isn t going to change. Now you can take all the extra work off your classifier tool and put it back into the manifests (that are subject to version control, so you can git blame to your heart s content and see who last changed the role/profile). Each role is going to include one or more profile, which gives us the added idempotent protection of the include function (of course, if profiles have collisions with classes you ll have to resolve those. Say one or more profiles tries to include an apache class – simply break that component out into a separate profile, extract the parameters from Hiera, and include that profile at a higher level). Each profile is going to do Hiera lookups which should give you the ability to provide different data for different host types (i.e. different data on a per-environment level, or however you lay out your Hiera hierarchy), and that data will be passed directly to class that is declared. Finally, each component module will accept parameters as variables internal to that module, default parameters/variables to sane values in the ::params class, and use those variables when declaring each resource throughtout its classes.
 
-*    Roles abstract profiles
-*    Profiles abstract component modules
-*    Hiera abstracts configuration data
-*    Component modules abstract resources
-*    Resources abstract the underlying OS implementation
+* Roles abstract profiles
+* Profiles abstract component modules
+* Hiera abstracts configuration data
+* Component modules abstract resources
+* Resources abstract the underlying OS implementation
 
 Choose your level of comfortability
 
@@ -317,7 +314,6 @@ When you have everything abstracted correctly, you can have developers providing
 Great! Now go and refactor…
 
 If you ve used Puppet for more than a month, you re probably familiar with the **Oh shit, I should have done it THAT way…let me refactor this** game. I know, it sucks, and we at Puppet Labs haven t been shy of incorporating something that we feel will help people out (but will also require some refactoring). This pattern, though, has been in use by the Professional Services team at Puppet Labs for over a year without modification. I ve used this on sites GREAT and small, and every site with which I ve consulted and implemented this pattern has been able to both understand its power and derive real value within a week. If you re contemplating a refactor, you can t go wrong with Roles and Profiles (or whatever names you decide to use).
-	
 	
 ### Part 3: Dynamic environments with R10k. 
 
@@ -349,15 +345,15 @@ Even though for most of you readers, Facter comes without saying, we still think
 
 ### Puppet Patterns
 
-###  Roles and Profiles
+### Roles and Profiles
 
 The distribution of configuration to nodes we consider as one of the defining aspects of configuration management with Puppet. We made use of the Roles/Profiles Pattern and the Roles/Profiles Pattern became the backbone of all our provisioning code repositories.
 
 There is a good Craig Dunne video on the Roles/Profiles pattern http://puppetlabs.com/presentations/designing-puppet-rolesprofiles-pattern and I shall not go too deep into describing what it is, but I will rather expose what we learned while using it, through a set of best practices that we came up with amongst our team.
 
-*    First, keep the roles simple, only include profiles and ordering inside a role.
-*    Second, keep the profiles simple, reusable. Only include modules within a profile and minimal additional required logic. The profile name must be defining for the function of what the profile is used for.
-*    Third, split a profile into more reusable profiles when it begins to grow too much.
+* First, keep the roles simple, only include profiles and ordering inside a role.
+* Second, keep the profiles simple, reusable. Only include modules within a profile and minimal additional required logic. The profile name must be defining for the function of what the profile is used for.
+* Third, split a profile into more reusable profiles when it begins to grow too much.
 
 Keep it clear, keep it simple!
 
@@ -376,8 +372,6 @@ blog.pp
 		Class[ profile::b ] ->
 		Class[ profile::blog ]
 	}
-
- 
 
 Puppet profile example:
 

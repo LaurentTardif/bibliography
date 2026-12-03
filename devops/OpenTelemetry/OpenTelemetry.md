@@ -105,6 +105,7 @@ Attribute |Type |Description |Examples
 |db.mongodb.collection |string |The MongoDB collection being accessed within the database stated in db.name. |customers; products|
 
 ## MSSQL Attributes
+
 Attribute |Type |Description |Examples
 |--------------|-----------|------------|------------|
 |db.mssql.instance_name |string |The Microsoft SQL Server instance name connecting to. This name is used to determine the port of a named instance. |

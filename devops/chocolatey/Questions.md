@@ -16,30 +16,28 @@
 * Powershell V2 ? 
 
 * test application removal 
-	- check environment variables
-	- check registry
-	- check folder
-	- what about application data ? 
+  * check environment variables
+  * check registry
+  * check folder
+  * what about application data ? 
 * chocolatey for what ?
-	* installation
-	* registry
-	* sheduled task / crontab
-	* environment variables
-	* user en groups
-	* services
-	
+  * installation
+  * registry
+  * sheduled task / crontab
+  * environment variables
+  * user en groups
+  * services
 	
 * installation order
 	-ex : update jdk8, remove jdk7 (32b et 64b), restart all applications using java ? 
 
-	
 ## Chocolatey and nexus
 
 Here is how you do it:
 
 * Create a NuGet proxy repository to points to https://chocolatey.org/api/v2/. This will allow you to cache packages from chocolatey.org which can come in handy if it goes down during a deployment.
-*    Create a NuGet hosted repository. This is where you will publish your private packages to.
-*    Create a group repository that contains the above repositories. This what you will set --source flag to when installing package.
+* Create a NuGet hosted repository. This is where you will publish your private packages to.
+* Create a group repository that contains the above repositories. This what you will set --source flag to when installing package.
 
 The NuGet tab under hosted repo created above will have the Package Source and Personal API Key.
 
@@ -63,7 +61,6 @@ Then the call to install both your private and publicly available packages would
 	choco install jdk8 mypackage --source "'https://example.com/nexus/service/local/nuget/choco-all/'" 
 
 Where jdk8 package is not in the private repo, so Nexus will pull it from chocolatey.org, cache it in the proxy repo, then send it on to where choco install is called.
-	
 	
 ## Common traps
 

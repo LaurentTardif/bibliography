@@ -18,6 +18,7 @@ From
 ![Prometheus](images/architecturePrometheus.png)
 
 There is 3 main modules in the prometheus architecture :
+
 - The jobs exporter
 - prometheus
 - Alertmanager

@@ -22,12 +22,13 @@ If you do not have PowerShellGet installed, see the How to get PowerShellGet sec
 
 Installing Azure PowerShell from the PowerShell Gallery requires elevated privileges. Run the following command from an elevated PowerShell session:
 
- # Install the Azure Resource Manager modules from the PowerShell Gallery
+# Install the Azure Resource Manager modules from the PowerShell Gallery
+
  Install-Module AzureRM
 
 > **Note:**
 >
->  If you have a version older than 2.8.5.201 of NuGet, you will be prompted to download and install the latest version of NuGet.
+> If you have a version older than 2.8.5.201 of NuGet, you will be prompted to download and install the latest version of NuGet.
 
 The AzureRM module is a rollup module for the Azure Resource Manager cmdlets. When you install the AzureRM module, any Azure Resource Manager module that has not previously been installed will be downloaded and installed from the PowerShell Gallery.
 

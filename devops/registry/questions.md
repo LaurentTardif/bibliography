@@ -1,6 +1,6 @@
 # Questions 
 
-##  Common questions when evaluating a registry
+## Common questions when evaluating a registry
 
 ### step 1 
 

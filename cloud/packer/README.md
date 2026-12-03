@@ -6,8 +6,7 @@
 
 From : 
 
- * http://www.packer.io/
- 
+* http://www.packer.io/
  
 ## Quick introduction to packer
 
@@ -58,7 +57,7 @@ A machine image is a single static unit that contains a pre-configured operating
  Template validated successfully.
 ```
 
- ### Build your first image
+### Build your first image
  
 ```bash
 packer build \
@@ -73,10 +72,10 @@ packer build \
 
 Provisioners use builtin and third-party software to install and configure the machine image after booting. Provisioners prepare the system for use, so common use cases for provisioners include:
 
-- installing packages
-- patching the kernel
-- creating users
-- downloading application code
+* installing packages
+* patching the kernel
+* creating users
+* downloading application code
 
 Here's a little example : 
 

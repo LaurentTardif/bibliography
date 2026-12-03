@@ -6,14 +6,11 @@
 
 From : 
 
- * https://kubernetes.io/docs/tutorials/stateless-application/hello-minikube/
- * https://github.com/kubernetes/minikube/releases
- 
-
+* https://kubernetes.io/docs/tutorials/stateless-application/hello-minikube/
+* https://github.com/kubernetes/minikube/releases
  
  curl -Lo minikube https://storage.googleapis.com/minikube/releases/v0.18.0/minikube-linux-amd64 && chmod +x minikube && sudo mv minikube /usr/local/bin/
 
- 
 No we need in the VM the virutalBox tools ...
 
  cd /etc/yum.repos.d
@@ -63,14 +60,12 @@ datadog ?
 s
 Most of the commands have a -w (watch) parameter. But it most useful to use the standard watch command.
    
-
 #### describes
 
 	kubectl describe po liveness-http
 
 The ouput format can be controlled : ex -o yaml
 	
-
 #### explain
 
 	kubectl explain pods.spec.containers.livenessProbe
@@ -99,7 +94,6 @@ Scaling example :
 	kubectl scale --replicas=1 rs nginx 
     kubectl scale --replicas=10 rs nginx 
     kubectl scale --replicas=3 rs nginx 
-	
 	
 ### Daemon set (DS)
 

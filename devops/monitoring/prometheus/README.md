@@ -26,6 +26,7 @@ From
 - Description / TYPE / Name value
 
 ex :
+
 ```text
 # HELP go_memstats_alloc_bytes_total Total number of bytes allocated, even if freed.
 # TYPE go_memstats_alloc_bytes_total counter
@@ -133,11 +134,14 @@ At this point, Node Exporter is available as a service which can be started usin
 After Node Exporter starts, use a browser to view its web interface available at http://your_server_ip:9100/metrics. You should see a page with a lot of text:
 http://your_server_ip:9100/metrics excerpt
 
- # HELP go_gc_duration_seconds A summary of the GC invocation durations.
- # TYPE go_gc_duration_seconds summary
+# HELP go_gc_duration_seconds A summary of the GC invocation durations.
+
+# TYPE go_gc_duration_seconds summary
+
  go_gc_duration_seconds{quantile="0"} 0.00023853100000000002
  go_gc_duration_seconds{quantile="0.25"} 0.00023998700000000002
  go_gc_duration_seconds{quantile="0.5"} 0.00028122
+
 1. . .
 
 ### Step 4 — Starting Prometheus Server
@@ -154,10 +158,11 @@ Copy the following code into the file.
 ~/Prometheus/server/prometheus.yml
 
 scrape_configs:
-  - job_name: "node"
+
+- job_name: "node"
     scrape_interval: "15s"
     target_groups:
-    - targets: ['localhost:9100']
+  - targets: ['localhost:9100']
 
 This creates a scrape_configs section and defines a job called node. It includes the URL of your Node Exporter's web interface in its array of targets. The scrape_interval is set to 15 seconds so that Prometheus scrapes the metrics once every fifteen seconds.
 
@@ -203,11 +208,13 @@ For the full Grafana installation instructions, see the official Grafana documen
 
 As an example, on Linux, installing Grafana could look like this:
 
- # Download and unpack Grafana from binary tar (adjust version as appropriate).
+# Download and unpack Grafana from binary tar (adjust version as appropriate).
+
  curl -L -O https://grafanarel.s3.amazonaws.com/builds/grafana-2.5.0.linux-x64.tar.gz
  tar zxf grafana-2.5.0.linux-x64.tar.gz
 
- # Start Grafana.
+# Start Grafana.
+
  cd grafana-2.5.0/
 **/bin/grafana-server web**
 
@@ -218,7 +225,8 @@ As an example, on Linux, installing Grafana could look like this:
 Take care of ending / in input and output configuration
 
 ---
- server {
+
+server {
         listen 10.0.0.6:8080 ;
         listen localhost:8080 ;
         error_log /tmp/nginx.log error;
@@ -262,14 +270,18 @@ Take care of ending / in input and output configuration
 
 **In grafana configuration file (default.ini)**
 
- # The public facing domain name used to access grafana from a browser
+# The public facing domain name used to access grafana from a browser
+
  domain = <TheHostWhereYouStartNginx>
 
- # Redirect to correct domain if host header does not match domain
- # Prevents DNS rebinding attacks
+# Redirect to correct domain if host header does not match domain
+
+# Prevents DNS rebinding attacks
+
  enforce_domain = false
 
- # The full public facing url
+# The full public facing url
+
  root_url = %(protocol)s://%(domain)s:8080/grafana
 
 **to start grafana**
@@ -364,28 +376,38 @@ http://<yourproxyIP>:8080/prometheus/consoles/node.html
 
 example of configuration file
 
- # my global config
+# my global config
+
  global:
   scrape_interval:     15s # Set the scrape interval to every 15 seconds. Default is every 1 minute.
   evaluation_interval: 15s # Evaluate rules every 15 seconds. The default is every 1 minute.
-  # scrape_timeout is set to the global default (10s).
 
-  # Attach these labels to any time series or alerts when communicating with
-  # external systems (federation, remote storage, Alertmanager).
+# scrape_timeout is set to the global default (10s).
+
+# Attach these labels to any time series or alerts when communicating with
+
+# external systems (federation, remote storage, Alertmanager).
+
   external_labels:
       monitor: 'codelab-monitor'
 
- # Load rules once and periodically evaluate them according to the global 'evaluation_interval'.
- rule_files:
-  # - "first.rules"
-  # - "second.rules"
+# Load rules once and periodically evaluate them according to the global 'evaluation_interval'.
 
- # A scrape configuration containing exactly one endpoint to scrape:
- # Here it's Prometheus itself.
+ rule_files:
+
+# - "first.rules"
+
+# - "second.rules"
+
+# A scrape configuration containing exactly one endpoint to scrape:
+
+# Here it's Prometheus itself.
+
  scrape_configs:
- - job_name: "node"
+
+- job_name: "node"
   static_configs:
-  - targets: ['localhost:9100', 'ip1:9100','ip2:9100']
+- targets: ['localhost:9100', 'ip1:9100','ip2:9100']
 
 Note : identation and jobname "node" is important to benefit from predifined template
 

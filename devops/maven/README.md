@@ -6,7 +6,8 @@ quick start on maven
 From
 
 - http://maven.apache.org/plugins/maven-deploy-plugin/usage.html
- *
+
+*
 
 ## Configuration
 

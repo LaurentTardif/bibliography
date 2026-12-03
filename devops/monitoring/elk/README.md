@@ -2,28 +2,26 @@
 
 ## Monitoring 
 
- * From https://logz.io/blog/aws-elasticsearch-log-management/
- * https://code972.com/blog/2017/12/111-why-you-shouldnt-use-aws-elasticsearch-service
- * From personnal experience :)
- * https://read.acloud.guru/things-you-should-know-before-using-awss-elasticsearch-service-7cd70c9afb4f
- 
- 
+* From https://logz.io/blog/aws-elasticsearch-log-management/
+* https://code972.com/blog/2017/12/111-why-you-shouldnt-use-aws-elasticsearch-service
+* From personnal experience :)
+* https://read.acloud.guru/things-you-should-know-before-using-awss-elasticsearch-service-7cd70c9afb4f
  
 ### Common trap 
 
- - Take care to clasical ES limits 
-- - memory
-	- ulimit for the user running ES
-	- extend the default refreshInterval
-	- if we want several instance, insure they run on different disk
-	- check log files permissions
-- - control index rotation (on index per ay, and we kept only last X index open))
- - design 
-   - on large installation we need to have a queue mechanism in front of elk (kafka / redis)
-   - take into account : logs criticality / volume / retention (size, time) / HA
-   - take care of the mapping , we do not need to do full text analysis on logs (at least on all the field)
-   - use beats/ingest instead of logstash 
-   - try to use the 'dissect filter' in logstash as a pipeline processor.  10 times Faster than groks.
+* Take care to clasical ES limits 
+  - - memory
+    * ulimit for the user running ES
+    * extend the default refreshInterval
+    * if we want several instance, insure they run on different disk
+    * check log files permissions
+  - - control index rotation (on index per ay, and we kept only last X index open))
+* design 
+  * on large installation we need to have a queue mechanism in front of elk (kafka / redis)
+  * take into account : logs criticality / volume / retention (size, time) / HA
+  * take care of the mapping , we do not need to do full text analysis on logs (at least on all the field)
+  * use beats/ingest instead of logstash 
+  * try to use the 'dissect filter' in logstash as a pipeline processor.  10 times Faster than groks.
 
 ## Best practices 
 
@@ -34,9 +32,10 @@
  3. Elasticsearch Scalability. This is easier said than done. The AWS offering is static and does not scale-out automatically. Naive scalability (with scaling groups) would not work here since when the load on Elasticsearch increases, so the last thing you want to do is add another node — it will increase the load significantly as Elasticsearch moves shards to the new nodes, often resulting in cluster failure. Unfortunately, there is no easy answer here. At Logz.io, we’ve invested years of developers’ time to solve this problem in our environment. What you’ll probably have to do is allocate additional resources, monitor clusters carefully, and manually increase capacity whenever you think “winter is coming.”
 
  4. High Availability. If you’re running on top of AWS, you probably know that EC2 instances sometimes just stop working. It happens to us almost every day. If you want a system on which you can rely in production, you need to make sure the ELK implementation is highly available by setting up:
-   - A highly-available queuing system, one that runs on two AZs with full replication
-   - Logstash servers that read from the queuing system
-   - An Elasticsearch cluster that will run across AZs and have three master nodes
+
+* A highly-available queuing system, one that runs on two AZs with full replication
+* Logstash servers that read from the queuing system
+* An Elasticsearch cluster that will run across AZs and have three master nodes
 
  5. Data Curation. You’ll need to implement a cron job that uses the Curator application to delete old indices (otherwise, you’re running with a sand-clock until Elasticsearch will crash). It is also recommended to optimize older indices to improve the performance of Elasticsearch — just be careful not to run these processes during load times because they are resource heavy!
 

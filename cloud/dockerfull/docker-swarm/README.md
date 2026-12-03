@@ -260,12 +260,16 @@ For example, you could have the following HAProxy configuration in /etc/haproxy/
         log /dev/log    local0
         log /dev/log    local1 notice
  ...snip...
- # Configure HAProxy to listen on port 80
+
+# Configure HAProxy to listen on port 80
+
  frontend http_front
    bind *:80
    stats uri /haproxy?stats
    default_backend http_back
- # Configure HAProxy to route requests to swarm nodes on port 8080
+
+# Configure HAProxy to route requests to swarm nodes on port 8080
+
  backend http_back
    balance roundrobin
    server node1 192.168.99.100:8080 check

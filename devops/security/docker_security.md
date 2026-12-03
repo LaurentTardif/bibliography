@@ -2,11 +2,9 @@
 
 ## Sources 
 
- * https://blog.sonatype.com/docker-image-security-for-devsecops
- * https://secludit.com/blog/securite-de-docker/
- * https://github.com/arminc/clair-scanner
- 
- 
+* https://blog.sonatype.com/docker-image-security-for-devsecops
+* https://secludit.com/blog/securite-de-docker/
+* https://github.com/arminc/clair-scanner
  
 ## Docker Image Security
 
@@ -20,13 +18,12 @@ That is, containers are isolated but share an operating system and, where approp
 
 For starters, Jose lays out Docker’s default mechanisms for security:
 
-- Linux kernel namespaces
-- Linux Control Groups (cgroups)
-- The Docker daemon
-- Linux capabilities (libcap)
-- Linux security mechanisms like AppArmor or SELinux
+* Linux kernel namespaces
+* Linux Control Groups (cgroups)
+* The Docker daemon
+* Linux capabilities (libcap)
+* Linux security mechanisms like AppArmor or SELinux
 
- 
 ![writablecontainer](./images/writablecontainer.png "Architecture Overview")
 
 Jose walks through others tools, add-ons, best practices, etc. to increase Docker container security. I will cover most of them here.
@@ -64,17 +61,15 @@ Jose provided a useful checklist to check the security of a Docker container, bu
 
 Auditing Docker Images. You can scan your images for known vulnerabilities with a wide variety of commercial and open source tools such as:
 
-- Docker’s native Security Scanning
-- Sonatype’s Nexus Lifecycle
-- Twistlock,
-- Docker Bench Security
-- CoreOS Clair
-- Dagda
-- Aqua
-- Tenable
-- Anchore
-
- 
+* Docker’s native Security Scanning
+* Sonatype’s Nexus Lifecycle
+* Twistlock,
+* Docker Bench Security
+* CoreOS Clair
+* Dagda
+* Aqua
+* Tenable
+* Anchore
 
 All of these solutions can be integrated in one element of your CI/CD pipelines -- some can be integrated in multiple places.
 
@@ -84,10 +79,10 @@ Jose explored these solutions and best practices in more detail and offered up t
 
 Par effet de mode, lobbying technologique ou besoin, les architectures logicielles evoluent. Ainsi, diverses architectures se sont succede :
 
-- Monolithique.
-- Composant / Objet (DCOM/CORBA)
-- Service (SOA)
-- Micro-services
+* Monolithique.
+* Composant / Objet (DCOM/CORBA)
+* Service (SOA)
+* Micro-services
 
 Chaque mutation apporte son lot d’avantages tout comme son lot de nouveaux defis. Dans cet article, nous allons parcourir les defis lies a la securite des Micro-Services et plus particulierement la securite autour de Docker.
 L’adoption des micro-services est nee d’une volonte d’accroître la modularite et l’agilite des applications mais ils complexifient la securisation de nos systemes d’informations.
@@ -98,7 +93,6 @@ Autrefois, il fallait assurer la securite d’une unique application. Aujourd’
 
 L’article, ecrit par Graham Lea, fait office de reference et de livre blanc pour la securisation des micro-services car il etablit une liste exhaustive des meilleures pratiques a mettre en oeuvre. Neanmoins, l’article ne decrit pas comment et quels outils utiliser pour appliquer ces regles.
 
- 
 ### Quelle politique de securite pour Docker ?
 
 Pour repondre au developpement des microservices, l’Industrie Informatique s’est tournee vers l’utilisation des conteneurs et notamment, vers son gestionnaire le plus mediatique : Docker.
@@ -112,7 +106,6 @@ Il est donc inutile d’utiliser un scanner SAST traditionnel car il est impossi
 
 Neanmoins voici les principaux conseils de securite indispensables pour votre environnement docker :
 
- 
 ### La securite des images Docker
 
 La mise en place de conteneurs Docker passe par l’utilisation d’images. C’est le premier maillon de la chaîne qu’il va falloir valider, avec une petite revolution : une partie des tests de securite qui etaient consacres aux Ops ont pu être migres dans la chaîne d’integration continue des Devs. Ils sont menes lors des operations de build ou de post- des images.
@@ -121,7 +114,6 @@ Ces tests peuvent être executes par des services comme ‘Docker scanning servi
 
 Ces solutions d’inspection des conteneurs (Deep Container Inspection, DCI) ont pour but de s’assurer que les outils et logiciels embarques dans les images utilisees par les conteneurs ne sont pas vulnerables. L’exploitation de vulnerabilites pourrait amener une personne mal intentionnee a prendre le contrôle du conteneur. Elle pourrait alors tenter d’obtenir les droits root (une elevation de privilege) sur l’hôte du conteneur, et/ou tenter de prendre la main sur les conteneurs voisins.
 
- 
 ### La securite des images dans Docker Hub
 
 Par simplicite ou besoin de prototypage rapide, vous serez peut être amene a utiliser des images deja existantes issues de registry.
@@ -131,7 +123,6 @@ Si votre choix doit se porter sur l’utilisation d’une image non officielle, 
 
 Si vous vous preparez a utiliser un registre tiers alors que l’image n’est pas disponible sur Docker Hub, verifiez sa reputation en vous assurant que la communication etablie avec ce nouveau registre se fera de maniere securisee.
 
- 
 ### La securite du socle Docker Engine
 
 Pour executer les conteneurs, il vous faut configurer correctement le socle ‘Docker Engine.’
@@ -145,8 +136,7 @@ Le projet open source ‘docker-bench-security‘ reprend les recommandations du
 
 Attention, toutefois car les outils n’automatisent pas l’integralite des recommandations. Certains tests ne peuvent être evalues que lors d’un audit en fonction de l’environnement deploye et des besoins a couvrir.
 
- 
-###  La securite du partage des donnees
+### La securite du partage des donnees
 
 Soyez egalement vigilant avec le partage des donnees entre vos conteneurs (Volume dans le langage docker), pour :
 ne pas exposer plus d’informations que necessaire car utiliser des containers c’est aussi pouvoir compartimenter les informations ;
@@ -154,35 +144,33 @@ eviter de perdre de l’espace sur le disque du serveur hôte, par exemple l’i
 
 *Ces informations sont disponible au travers des commandes ‘docker volume ls’ et ‘docker volume inspect’.
 
- 
 ### La securite de l’ecosysteme Docker
 
 Il ne faut pas non plus omettre la securisation de l’ecosysteme qui gravite autour de docker : swarm, kubernetes, mesos, nomad, traefik, flocker, etc. Cet ecosysteme grossit vite, (trop vite) mais heureusement la securite est devenue une priorite. A titre d’exemple, la version Docker 1.12 qui integrait nativement swarm, embarque desormais le mecanisme de chiffrement des echanges en facilitant la generation et le deploiement des certificats entre les noeuds du cluster.
 Ainsi, apres chaque mise a jour de vos outils docker, faîtes attention au changelog, pour verifier que de nouvelles fonctionnalites touchant a la securite n’ont pas ete modifiees.
 
- 
 ### Ameliorer la securite de Docker est possible
 
 Decriee a ses debuts pour des failles de securite importantes (privileges trop importants, faiblesse du cloisonnement), l’engagement pris par Salomon Hykes et son equipe commence a porter ses fruits.
 
-- 'Au fur et a mesure que nous grandissons, nous allons poursuivre notre investissement pour renforcer notre equipe de securite a travers des contributions, des outils et des processus. Cet investissement fera de Docker un outil plus sur, l’aidant a devenir un partenaire sur et fiable pour nos utilisateurs', DEC.2014
+* 'Au fur et a mesure que nous grandissons, nous allons poursuivre notre investissement pour renforcer notre equipe de securite a travers des contributions, des outils et des processus. Cet investissement fera de Docker un outil plus sur, l’aidant a devenir un partenaire sur et fiable pour nos utilisateurs', DEC.2014
 
 Nous venons de vous presenter les premiers outils et quelques conseils pour vous assurer de la securite des infrastructures microservices,
 Nous avons rassembles une partie de ces meilleures pratiques de securite dans Elastic Detector pour une automatisation et un deploiement rapides, faites le test et partagez vos commentaires.
 
 Ressources :
 
- * http://www.grahamlea.com/2015/07/microservices-security-questions/
- * https://docs.docker.com/docker-cloud/builds/image-scan/
- * https://www.twistlock.com/
- * https://github.com/coreos/clair
- * http://rhelblog.redhat.com/2015/09/03/what-is-deep-container-inspection-dci-and-why-is-it-important/
- * https://hub.docker.com/explore/
- * https://github.com/docker/docker-bench-security
- * https://benchmarks.cisecurity.org/tools2/docker/CIS_Docker_1.11.0_Benchmark_v1.0.0.pdf
- * https://github.com/GDSSecurity/Docker-Secure-Deployment-Guidelines
- * http://www.cyberciti.biz/tips/linux-security.html
- * https://d3oypxn00j2a10.cloudfront.net/assets/img/Docker%20Security/WP_Intro_to_container_security_03.20.2015.pdf
+* http://www.grahamlea.com/2015/07/microservices-security-questions/
+* https://docs.docker.com/docker-cloud/builds/image-scan/
+* https://www.twistlock.com/
+* https://github.com/coreos/clair
+* http://rhelblog.redhat.com/2015/09/03/what-is-deep-container-inspection-dci-and-why-is-it-important/
+* https://hub.docker.com/explore/
+* https://github.com/docker/docker-bench-security
+* https://benchmarks.cisecurity.org/tools2/docker/CIS_Docker_1.11.0_Benchmark_v1.0.0.pdf
+* https://github.com/GDSSecurity/Docker-Secure-Deployment-Guidelines
+* http://www.cyberciti.biz/tips/linux-security.html
+* https://d3oypxn00j2a10.cloudfront.net/assets/img/Docker%20Security/WP_Intro_to_container_security_03.20.2015.pdf
 
 ## Clair scanner 
 
@@ -192,10 +180,10 @@ When you work with containers (Docker) you are not only packaging your applicati
 
 What you want is a scan as a part of CI/CD pipeline that stops the Docker image push on vulnerabilities:
 
-- Build and test your application
-- Build the container
-- Test the container for vulnerabilities
-- Check the vulnerabilities against allowed ones, if everything is allowed then pass otherwise fail
+* Build and test your application
+* Build the container
+* Test the container for vulnerabilities
+* Check the vulnerabilities against allowed ones, if everything is allowed then pass otherwise fail
 
 This straightforward process is not that easy to achieve when using the services like Docker Hub or Quay.io. This is because they work asynchronously which makes it harder to do straightforward CI/CD pipeline.
 Clair to the rescue
@@ -204,7 +192,7 @@ CoreOS has created an awesome container scan tool called Clair. Clair is also us
 
 This is where clair-scanner comes into place. The clair-scanner does the following:
 
-- Scans an image against Clair server
-- Compares the vulnerabilities against a whitelist
-- Tells you if there are vulnerabilities that are not in the whitelist and fails
-- If everything is fine it completes correctly
+* Scans an image against Clair server
+* Compares the vulnerabilities against a whitelist
+* Tells you if there are vulnerabilities that are not in the whitelist and fails
+* If everything is fine it completes correctly

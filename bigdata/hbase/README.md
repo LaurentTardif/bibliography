@@ -321,7 +321,7 @@ My choice :
 - centos 7
 - installation in my user home dir
 - ensure java is installed, and JAVA_HOME is configured. export JAVA_HOME=/usr
-- configuration  of the data dir inside the _conf/hbase-site.xml_ file (see example bellow)
+- configuration  of the data dir inside the *conf/hbase-site.xml* file (see example bellow)
 
 **conf/hbase-site.xml**
 
@@ -340,8 +340,8 @@ My choice :
 
 ### Start hbase
 
-To start hbase simply run the startup script _bin/start-hbase.sh_
-From this point you can access the administrative page : _lynx localhost:16010_
+To start hbase simply run the startup script *bin/start-hbase.sh*
+From this point you can access the administrative page : *lynx localhost:16010*
 if you want to access it from an other server, you need to configure the firewall
 
 ```text
@@ -360,7 +360,7 @@ In case you are using virtualbox or a similar tool, you need also to map the por
 
 ### Connect to your local instance
 
-simply run _./bin/hbase shell_
+simply run *./bin/hbase shell*
 
 ### Create Table, put data, get results
 
@@ -401,17 +401,17 @@ COLUMN                            CELL
 
 > **Tip:**
 >
->  before dropping a table, or alter it, you need to disable it.
->  _disable 'test'_
+> before dropping a table, or alter it, you need to disable it.
+> *disable 'test'*
 
 ### basics commands
 
-- _list_  will list all tables
+- *list*  will list all tables
 - _describe '<TableName>'_ will describe the table
 
 ### Stop hbase
 
-simply run _./bin/stop-hbase.sh_
+simply run *./bin/stop-hbase.sh*
 
 ## Over Hadoop,
 
@@ -437,11 +437,11 @@ Warning, if there's already an HBase directory, hbase will try to do a migration
 
 > **Note:**
 >
->  we'll not discuss about hadoop cluster here ...
+> we'll not discuss about hadoop cluster here ...
 
 ### First, separate zookeeper from the HBase master
 
-Update the _conf/hbase-site.xml_ with :
+Update the *conf/hbase-site.xml* with :
 
 ```text
 <property>
@@ -463,6 +463,7 @@ it's not installed by default with openJDK, you need to install the devel module
  [admin@localhost hbase]$ sudo yum list *java*devel*
  Modules complémentaires chargés : fastestmirror, langpacks
  Loading mirror speeds from cached hostfile
+
 - base: miroir.univ-paris13.fr
 - extras: mirrors.ircam.fr
 - updates: miroir.univ-paris13.fr
@@ -549,7 +550,7 @@ In theory you need to syncrhonise only the conf repository, but it will avoid to
 
 > **Warning:**
 >
->   Ensure ssh work smoothly among all the boxes
+> Ensure ssh work smoothly among all the boxes
 
 #### Result
 
@@ -561,29 +562,29 @@ In theory you need to syncrhonise only the conf repository, but it will avoid to
 
 > **Tip:**
 >
->  . ssh
->  . dns
->  . loopback entry
->  . ntp
->  . ulimit
+> . ssh
+> . dns
+> . loopback entry
+> . ntp
+> . ulimit
 
-### _ssh_
+### *ssh*
 
 HBase uses the Secure Shell (ssh) command and utilities extensively to communicate between cluster nodes. Each server in the cluster must be running ssh so that the Hadoop and HBase daemons can be managed. You must be able to connect to all nodes via SSH, including the local node, from the Master as well as any backup Master, using a shared key rather than a password. You can see the basic methodology for such a set-up in Linux or Unix systems at "Procedure: Configure Passwordless SSH Access". If your cluster nodes use OS X, see the section, SSH: Setting up Remote Desktop and Enabling Self-Login on the Hadoop wiki.
 
-### _DNS_
+### *DNS*
 
 HBase uses the local hostname to self-report its IP address. Both forward and reverse DNS resolving must work in versions of HBase previous to 0.92.0. The hadoop-dns-checker tool can be used to verify DNS is working correctly on the cluster. The project README file provides detailed instructions on usage.
 
-### _Loopback IP_
+### *Loopback IP*
 
 Prior to hbase-0.96.0, HBase only used the IP address 127.0.0.1 to refer to localhost, and this could not be configured. See Loopback IP for more details.
 
-### _ NTP_
+### _NTP_
 
-The clocks on cluster nodes should be synchronized. A small amount of variation is acceptable, but larger amounts of skew can cause erratic and unexpected behavior. Time synchronization is one of the first things to check if you see unexplained problems in your cluster. It is recommended that you run a Network Time Protocol (NTP) service, or another time-synchronization mechanism, on your cluster, and that all nodes look to the same service for time synchronization. See the Basic NTP Configuration at The Linux Documentation Project (TLDP) to set up NTP.===_Limits on Number of Files and Processes (ulimit)_
+The clocks on cluster nodes should be synchronized. A small amount of variation is acceptable, but larger amounts of skew can cause erratic and unexpected behavior. Time synchronization is one of the first things to check if you see unexplained problems in your cluster. It is recommended that you run a Network Time Protocol (NTP) service, or another time-synchronization mechanism, on your cluster, and that all nodes look to the same service for time synchronization. See the Basic NTP Configuration at The Linux Documentation Project (TLDP) to set up NTP.===*Limits on Number of Files and Processes (ulimit)*
 
-### _ulimit_
+### *ulimit*
 
 Apache HBase is a database. It requires the ability to open a large number of files at once. Many Linux distributions limit the number of files a single user is allowed to open to 1024 (or 256 on older versions of OS X). You can check this limit on your servers by running the command ulimit -n when logged in as the user which runs HBase. See the Troubleshooting section for some of the problems you may experience if the limit is too low. You may also notice errors such as the following:
 2010-04-06 03:04:37,542 INFO org.apache.hadoop.hdfs.DFSClient: Exception increateBlockOutputStream java.io.EOFException
@@ -594,7 +595,7 @@ Calculate the Potential Number of Open Files
 
    (StoreFiles per ColumnFamily) x (regions per RegionServer)
 
-For example, assuming that a schema had 3 ColumnFamilies per region with an average of 3 StoreFiles per ColumnFamily, and there are 100 regions per RegionServer, the JVM will open 3 * 3 * 100 = 900 file descriptors, not counting open JAR files, configuration files, and others. Opening a file does not take many resources, and the risk of allowing a user to open too many files is minimal.
+For example, assuming that a schema had 3 ColumnFamilies per region with an average of 3 StoreFiles per ColumnFamily, and there are 100 regions per RegionServer, the JVM will open 3 *3* 100 = 900 file descriptors, not counting open JAR files, configuration files, and others. Opening a file does not take many resources, and the risk of allowing a user to open too many files is minimal.
 
 Another related setting is the number of processes a user is allowed to run at once. In Linux and Unix, the number of processes is set using the ulimit -u command. This should not be confused with the nproc command, which controls the number of CPUs available to a given user. Under load, a ulimit -u that is too low can cause OutOfMemoryError exceptions. See Jack Levin's major HDFS issues thread on the hbase-users mailing list, from 2011.
 
@@ -631,7 +632,7 @@ Example of application :
 
 A good starting set of plugins can be found at : git clone https://github.com/harisekhon/nagios-plugins
 
-_check_hbase_*.pl_ - various HBase monitoring utilities using Thrift + Stargate APIs, checking Masters / Backup Masters, RegionServers, table availability (exists, is enabled, and has minimum number of column families), number of expected table regions, unassigned table regions, regions stuck in transition, region count balance across RegionServers, compaction in progress (by table and by regionserver), number of regions in transition, longest current region migration time, hbck status and any inconsistencies, cell content vs optional regex + thresholds, table write and read back of unique generated values with write/read/delete latency checks against all detected column families, table write spray and read back of unique values across all regions for all column families with write/read/delete latency checks, gather metrics
+*check_hbase**.pl_ - various HBase monitoring utilities using Thrift + Stargate APIs, checking Masters / Backup Masters, RegionServers, table availability (exists, is enabled, and has minimum number of column families), number of expected table regions, unassigned table regions, regions stuck in transition, region count balance across RegionServers, compaction in progress (by table and by regionserver), number of regions in transition, longest current region migration time, hbck status and any inconsistencies, cell content vs optional regex + thresholds, table write and read back of unique generated values with write/read/delete latency checks against all detected column families, table write spray and read back of unique values across all regions for all column families with write/read/delete latency checks, gather metrics
 
 ## Let's use a bit our installation
 
@@ -729,7 +730,7 @@ Let's do a linear massive import in order to see what's happening.
 
 > **Note:**
 >
->  a detailled blog can be found at : https://www.edureka.co/blog/hbase-architecture/
+> a detailled blog can be found at : https://www.edureka.co/blog/hbase-architecture/
 
 ## Introduction to hbase architecture
 
@@ -901,6 +902,7 @@ TODO: http://jimbojw.com/#understanding%20hbase
 **Namespace**
 
 	A namespace is a logical grouping of tables analogous to a database in relation database systems. This abstraction lays the groundwork for upcoming multi-tenancy related features:
+
 - Quota Management (HBASE-8410) - Restrict the amount of resources (i.e. regions, tables) a namespace can consume.
 - Namespace Security Administration (HBASE-9206) - Provide another level of security administration for tenants.
 - Region server groups (HBASE-6721) - A namespace/table can be pinned onto a subset of RegionServers thus guaranteeing a course level of isolation.
@@ -959,6 +961,7 @@ Timestamp. The HBase version dimension is stored in decreasing order, so that wh
 ## key-hashing strategy
 
 Readings :
+
 - https://sematext.com/blog/2012/04/09/hbasewd-avoid-regionserver-hotspotting-despite-writing-records-with-sequential-keys/
 - https://www.slideshare.net/amansk/hbase-schema-design-big-data-techcon-boston
 
@@ -1019,11 +1022,11 @@ The problem is that all the data is going to pile up in the first 2 regions and 
 
 > **Tip:**
 >
->  Lesson #1: Pre-splitting tables is generally a best practice, but you need to pre-split them in such a way that all the regions are accessible in the keyspace. While this example demonstrated the problem with a hex-key keyspace, the same problem can happen with any keyspace. Know your data.
+> Lesson #1: Pre-splitting tables is generally a best practice, but you need to pre-split them in such a way that all the regions are accessible in the keyspace. While this example demonstrated the problem with a hex-key keyspace, the same problem can happen with any keyspace. Know your data.
 
 > **Tip:**
 >
->  Lesson #2: While generally not advisable, using hex-keys (and more generally, displayable data) can still work with pre-split tables as long as all the created regions are accessible in the keyspace.
+> Lesson #2: While generally not advisable, using hex-keys (and more generally, displayable data) can still work with pre-split tables as long as all the created regions are accessible in the keyspace.
 
 To conclude this example, the following is an example of how appropriate splits can be pre-created for hex-keys:.
 
@@ -1138,11 +1141,11 @@ Recent versions of HBase also support setting time to live on a per cell basis. 
 
 > **Tip:**
 >
->  Cell TTLs are expressed in units of milliseconds instead of seconds.
+> Cell TTLs are expressed in units of milliseconds instead of seconds.
 
 > **Tip:**
 >
->    A cell TTLs cannot extend the effective lifetime of a cell beyond a ColumnFamily level TTL setting.
+> A cell TTLs cannot extend the effective lifetime of a cell beyond a ColumnFamily level TTL setting.
 
 # Comming from the relational world
 

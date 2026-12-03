@@ -7,6 +7,7 @@ Baggage is a set of application-defined properties contextually associated with 
 In OpenTelemetry Baggage is represented as a set of name/value pairs describing user-defined properties.
 
 ### Propagtion
+
 Baggage MAY be propagated across process boundaries or across any arbitrary boundaries (process, $OTHER_BOUNDARY1, $OTHER_BOUNDARY2, etc) for various reasons.
 
 The API layer or an extension package MUST include the following Propagators:
@@ -16,6 +17,7 @@ The API layer or an extension package MUST include the following Propagators:
 See Propagators Distribution for how propagators are to be distributed.
 
 ## Context
+
 A Context is a propagation mechanism which carries execution-scoped values across API boundaries and between logically associated execution units. Cross-cutting concerns access their data in-process using the same shared Context object.
 
 A Context MUST be immutable, and its write operations MUST result in the creation of a new Context containing the original values and the specified values updated.

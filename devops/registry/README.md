@@ -2,10 +2,10 @@
 
 ## Bibliography
 
- * https://rancher.com/comparing-four-hosted-docker-registries/
- * https://rancher.com/container-registries-might-missed/ 
- * https://www.slant.co/topics/2436/~best-docker-image-private-registries
- * https://blog.codeship.com/overview-of-docker-registries/
+* https://rancher.com/comparing-four-hosted-docker-registries/
+* https://rancher.com/container-registries-might-missed/ 
+* https://www.slant.co/topics/2436/~best-docker-image-private-registries
+* https://blog.codeship.com/overview-of-docker-registries/
 
 ## Registry (Docker and non docker)
 
@@ -13,7 +13,7 @@
 
 * **Index**: An index tracks name-spaces and docker repositories. For example, Docker Hub is a centralized index for public repositories.
 * **Registry**: A docker registry is responsible for storing images and repository graphs. A registry typically hosts multiple docker repositories.
-* **Repository**: A docker repository is a logical collection of tags for an individual docker image, and is quite similar to a git repository. Like the git counterpart, a docker repository is identified by a URI and can either be public or private. The URI looks like: ** {registry_address}/{name-space}/{repository_name}:{tag}**
+* **Repository**: A docker repository is a logical collection of tags for an individual docker image, and is quite similar to a git repository. Like the git counterpart, a docker repository is identified by a URI and can either be public or private. The URI looks like: **{registry_address}/{name-space}/{repository_name}:{tag}**
 
 **For example** : 	quay.io/techtraits/image_service
 
@@ -35,49 +35,47 @@ Similar to the command line tool, Rancher provides an easy way to connect with y
 
 **Top Con**
 
- * Only supports docker images
- * Setting it up may require some work
- * Setting up the new Docker Registry 2.0 requires some more setup than usual. Especially dependencies need to be installed beforehand. 
- * **proxy** : Can mirror Official docker registries and be used as a proxy
+* Only supports docker images
+* Setting it up may require some work
+* Setting up the new Docker Registry 2.0 requires some more setup than usual. Especially dependencies need to be installed beforehand. 
+* **proxy** : Can mirror Official docker registries and be used as a proxy
  
 **Top Pro**
 
- * Simple to set up , https://docs.docker.com/registry/#basic-commands
- * Maintains several storage drivers to allow for different models of image retention, Currently includes in-memory, local filesystem, Azure, and S3.
+* Simple to set up , https://docs.docker.com/registry/#basic-commands
+* Maintains several storage drivers to allow for different models of image retention, Currently includes in-memory, local filesystem, Azure, and S3.
 
- 
 ## Coreos entreprise registry  
  
 **Top Pro**
 
- * Web based UI,CoreOS Enterprise Registry also features a web based UI for managing containers.
- * Powerful auditing logs, CoreOS Enterprise Registry logs every Docker repo access. The name of the item, the action performed and the authorization of the user who made the action are all stored. Logs can also be exported in JSON format.
- * Both self-hosted and hosted versions exist, CoreOS has given teams the option to either host CoreOS Enterprise Registry on their internal servers, or use the hosted version maintained by CoreOS themselves.
- * Has LDAP support, The Lightweight Directory Access Protocol is an application protocol for accessing and maintaining distributed directory information services over an Internet Protocol (IP) network.
- * Based on Quay.io, Base on the hosted private docker made by Quay.io which was actually acquired by CoreOS in August. Basically Enterprise Registry is Quay.io running behind a firewall.
- * Powerful team based user management, CoreOS features a powerful team based user management system, a lot like GitHub enterprise's which allows teams to be created and each user has their own level of permission. Credentials and passwords for each team member are stored safely within Docker containers. All these features allow teams to work safely and securely behind a firewall.
- * **GEO replication**
- * **security scan** with **clair** 
+* Web based UI,CoreOS Enterprise Registry also features a web based UI for managing containers.
+* Powerful auditing logs, CoreOS Enterprise Registry logs every Docker repo access. The name of the item, the action performed and the authorization of the user who made the action are all stored. Logs can also be exported in JSON format.
+* Both self-hosted and hosted versions exist, CoreOS has given teams the option to either host CoreOS Enterprise Registry on their internal servers, or use the hosted version maintained by CoreOS themselves.
+* Has LDAP support, The Lightweight Directory Access Protocol is an application protocol for accessing and maintaining distributed directory information services over an Internet Protocol (IP) network.
+* Based on Quay.io, Base on the hosted private docker made by Quay.io which was actually acquired by CoreOS in August. Basically Enterprise Registry is Quay.io running behind a firewall.
+* Powerful team based user management, CoreOS features a powerful team based user management system, a lot like GitHub enterprise's which allows teams to be created and each user has their own level of permission. Credentials and passwords for each team member are stored safely within Docker containers. All these features allow teams to work safely and securely behind a firewall.
+* **GEO replication**
+* **security scan** with **clair** 
  
 **Top Con**
  
- * Pricing may change in the future, For now, the price for Enterprise Registry is set to starting at $10/month which is rather cheap compared to the service they are offering. But CoreOS has announced that they will notify their users in advance if the price model is set to change which suggests that they may be planning to change it or at least that they are taking a trial-and-error approach to their pricing and general business plan.
- * can be used as mirror ? 
- 
+* Pricing may change in the future, For now, the price for Enterprise Registry is set to starting at $10/month which is rather cheap compared to the service they are offering. But CoreOS has announced that they will notify their users in advance if the price model is set to change which suggests that they may be planning to change it or at least that they are taking a trial-and-error approach to their pricing and general business plan.
+* can be used as mirror ? 
  
 ## JFROG Artifactory
 
 **Top Pro**
 
- * Universal binary repository manager for Docker and any other package type, One centralized repository for any package type.
- * Can run as a Docker container, A very simple setup for trial and production deployment using Docker.
- * Run it locally or get it as a service, You can install Artifactory locally in your data center or get it as a service from JFrog on one of several cloud providers (currently AWS, GCP and Azure).
- * Integration with JFrog Xray, JFrog Xray enables scanning of Docker images for known vulnerabilities, license compliance issues, providing a full component graph and analysis tool.
- * Support high availability set up
+* Universal binary repository manager for Docker and any other package type, One centralized repository for any package type.
+* Can run as a Docker container, A very simple setup for trial and production deployment using Docker.
+* Run it locally or get it as a service, You can install Artifactory locally in your data center or get it as a service from JFrog on one of several cloud providers (currently AWS, GCP and Azure).
+* Integration with JFrog Xray, JFrog Xray enables scanning of Docker images for known vulnerabilities, license compliance issues, providing a full component graph and analysis tool.
+* Support high availability set up
 
 **Top Con**
 
- * Docker registry support is not available on their OSS version
+* Docker registry support is not available on their OSS version
 
 Artifactory is an open source repository manager for binary artifacts. Unlike some of the other registry services in our list, Artifactory focuses on artifact management, high availability and security; for instance, it leaves the builds to your build servers. Similar to Quay and Docker Hub, Artifactory comes in two flavours: an on-premise solution and Artifactory cloud. However, unlike Docker Hub and Quay, Artifactory is relatively expensive if you’re only looking to use it as a docker registry. It starts out at \$98/month for 8GB of storage and 400GB network bandwidth per month with per GB charges for additional usage.
 
@@ -113,50 +111,47 @@ Rancher doesn’t have out of the box support for Artifactory but it can be adde
 
 *Authentication and authorization:*
 
- + comprehensive authentication capabilities
- + fine-grained access control
+* comprehensive authentication capabilities
+* fine-grained access control
 
 *Availability and performance:*
 
- + remote repositories for high availability
+* remote repositories for high availability
 
 *Pricing:*
 
  – steep pricing 
  
- 
- 
 ## Sonatype Nexus
 
 **Pro**
 
- * Easy to setup, It just takes seconds to spin-up the docker image. It supports persistent volumes and ldap.
- * Is very easy to setup, and supports multiple types of repositories including , npm and maven.
- * OSS version provides Docker registry and proxying support
+* Easy to setup, It just takes seconds to spin-up the docker image. It supports persistent volumes and ldap.
+* Is very easy to setup, and supports multiple types of repositories including , npm and maven.
+* OSS version provides Docker registry and proxying support
 
 **Top Con**
 
- * Requires POSIX file system for volumes, This will not work on Windows based CIFS volumes, only POSIX compatible volume stores.
- * Their docker image lacks customization, There isn't much customization that can be don on the docker image that they have. Specifically presetting some environment settings such as HTTP proxy authentication.
+* Requires POSIX file system for volumes, This will not work on Windows based CIFS volumes, only POSIX compatible volume stores.
+* Their docker image lacks customization, There isn't much customization that can be don on the docker image that they have. Specifically presetting some environment settings such as HTTP proxy authentication.
 
- 
 ## Gitlab Container Registry 
 
 ## JFrog Bintray
 
 **Top Pro**
 
- * Full control and security, Exercise fine-grained access control over who can view, upload to or download from your private repositories. Maintain any degree of control through a variety of means, such as IP and geographical restrictions, EULA acceptance and more. Automatically provision your organization users via API, or have them silently sign in with SAML authentication to your existing identity provider.
- * Statistics and dashboards, Great statistics on downloads of your Docker images according to tags, geo-location and more..
- * Universal solution, One distribution platform that supports all technologies. JFrog Bintray natively supports all major package formats, which allows you to work seamlessly with industry standard development, build and deployment tools. With support for massive scalability and worldwide coverage, this gives you the best native repository distribution available.
- * Open for automation, JFrog Bintray easily integrates with your existing DevOps ecosystem, such as your continuous integration pipeline and your internal repositories. A rich REST API allows you to control every aspect of your software distribution, manage who has access to your content, collect logs and analytics, and much more - all with the full automation expected of a modern software distribution platform. 
+* Full control and security, Exercise fine-grained access control over who can view, upload to or download from your private repositories. Maintain any degree of control through a variety of means, such as IP and geographical restrictions, EULA acceptance and more. Automatically provision your organization users via API, or have them silently sign in with SAML authentication to your existing identity provider.
+* Statistics and dashboards, Great statistics on downloads of your Docker images according to tags, geo-location and more..
+* Universal solution, One distribution platform that supports all technologies. JFrog Bintray natively supports all major package formats, which allows you to work seamlessly with industry standard development, build and deployment tools. With support for massive scalability and worldwide coverage, this gives you the best native repository distribution available.
+* Open for automation, JFrog Bintray easily integrates with your existing DevOps ecosystem, such as your continuous integration pipeline and your internal repositories. A rich REST API allows you to control every aspect of your software distribution, manage who has access to your content, collect logs and analytics, and much more - all with the full automation expected of a modern software distribution platform. 
 
 ## Google registry
 
-**Top Pro **
+**Top Pro**
 
- * Charged only for the storage
- * Reliable and consistent uptime, Since it's hosted on Google Cloud Platform then it's very reliable in both the uptime and the security. 
+* Charged only for the storage
+* Reliable and consistent uptime, Since it's hosted on Google Cloud Platform then it's very reliable in both the uptime and the security. 
 
  Google is one of the key innovators in the containerization space and so, not surprisingly, it also offers a hosted registry service. If you’re not already using Google cloud services, you can get started by creating a new Google API project (with billing enabled) in Google’s developer console.
 
@@ -215,16 +210,14 @@ Behind the scenes, your images are simply stored in a Google Cloud Storage (GCS)
 
 	+ low cost 
  
- 
 ## Quay.io
 
 **Top Pro** 
 
- * Acquired company, CoreOS bought Quay and redirected their energies to the CoreOS Enterprise Registry, so this product might not be here for the duration.
- * Web based UI, Quay.io has a beutiful and easy to understand web based UI.
- * Most prominent alternative to Docker Hub, Quay was started by two Google engineers to serve as an alternative to Docker Hub. It was later acquired by CoreOS. 
+* Acquired company, CoreOS bought Quay and redirected their energies to the CoreOS Enterprise Registry, so this product might not be here for the duration.
+* Web based UI, Quay.io has a beutiful and easy to understand web based UI.
+* Most prominent alternative to Docker Hub, Quay was started by two Google engineers to serve as an alternative to Docker Hub. It was later acquired by CoreOS. 
 
- 
  Next, we’ll look at Quay.io by CoreOS. It’s a free service for public repositories and there are multiple pricing tiers to choose from, based on the number of private docker repositories you are looking to host. Like Docker Hub, there is no additional charge for network bandwidth and storage.
  Authentication and access control: In Quay we can create organizations and teams where each team can have its own permissions. There are three permission levels to chose from: read (view and pull only), write (view, read and write) and admin. Users added to a team inherit their team’s permissions by default. This allows for more control over access to individual repositories. As for authentication, in addition to email based login, Quay supports OAuth integrations but lacks support for SAML, LDAP and Active directory.
 
@@ -262,12 +255,11 @@ While working with Quay, I didn’t notice any performance deteriorations, which
 
 	+ relatively inexpensive with usage-independent pricing 
  
- 
 ## Amazon EC2 container registry
 
 **TOP CON** 
 
- * The access token expires after 12 hours, You have to build a more complex deployment script in order to compensate for the AWS token expiring after 12 hours.
+* The access token expires after 12 hours, You have to build a more complex deployment script in order to compensate for the AWS token expiring after 12 hours.
 
 **Top Pro**
 
@@ -284,7 +276,6 @@ FlawCheck Private Registry (which was recently acquired, along with the rest of 
  
  which can run as a hosted or on-premises registry, is GitLab’s solution for hosting container images. It’s built into GitLab and completely compatible with the rest of GitLab’s tools, which means it can integrate directly into your GitLab delivery pipeline. That’s an advantage if your team is seeking to adopt a seamless, DevOps workflow with as few moving parts as possible. Best Use Case: Some developers will find it convenient to store their Docker images on the same platform as their source code. If you use GitLab for your source code, then you’ll likely find the GitLab Container Registry handy. Otherwise, however, GitLab Container Registry doesn’t offer any killer features unavailable from most other registries.
  
- 
 ## Portus by SUSE
 
 Portus is not technically a registry, but it provides a front-end that replaces the native UI for on-premises deployments of Docker Registry. Portus is designed to add value to Docker Registry by providing extra access control options. These include the ability to configure “Teams” or registry users, with different access levels established for each Team. (In many ways, this feature is similar to user groups on Unix-like systems.) Portus also supports registry namespaces, which make it possible to configure the types of modifications individual users, as well as teams of users, can make to different repositories on a granular basis. Also notable is that Portus provides a user-friendly Web interface for configuring registry settings and access controls. (A CLI configuration tool, portusctl, is available as well.) Best Use Case: If you like Docker Registry but need extra security controls, or have other reasons to use fine-grained access control, Portus is a strong solution.
@@ -293,7 +284,6 @@ Portus is not technically a registry, but it provides a front-end that replaces 
 
 You might not think of VMware as a major player in the Docker ecosystem, but the company certainly has its toes in the water. Harbor Registry is VMware’s answer for hosting Docker images. This registry is built on the foundation of Docker Distribution, but it adds security and identity-management features. It also supports multiple registries on a single host. Best Use Case: Because of Harbor’s focus on security and user management, this option offers some valuable registry features that enterprises might seek, which are not available from all other registries. It’s a good choice in the enterprise. It’s worth noting, too, that because Harbor runs as Docker containers, it is easy to install on any server that has a Docker environment -- and the developers even offer an offline installer, which could be handy in situations where security considerations or other factors mean that a connection to the public Internet is not available.
 
- 
 ## Docker HUB
  
 **Top Pro**
@@ -306,7 +296,6 @@ You might not think of VMware as a major player in the Docker ecosystem, but the
 	* Default to public makes it dangerous, Since by default your account will create new repositories publicly, you could fairly easily leak sensitive images with one bad push.
 	* Poor user interface
  
-
 Docker Hub is an obvious choice for hosted private repositories. To get started with Docker Hub, sign up here and create a new private repository. It is very well-documented and straightforward to work with, and so I’ll skip the details. Every user is entitled to one free private repository and you can select between multiple tiers based on the number of private repositories you need. I really like that the pricing is usage independent, i.e., you are not charged for the network bandwidth used for pulling (and pushing) images.
 
 Collaboration and access control: If you are familiar with Github, you will feel right at home with Docker Hub. The collaboration model adopted by Docker Hub is very similar to Github where individual collaborators can be added for each repository. You can also create organizations in Docker Hub. There is also support for creating groups within organizations; however, there is no way of assigning permissions to groups. What this means is that all users added to an organization share the same level of access to a repository. The coarse-grained access control may be suitable for smaller teams, but not for larger teams looking for finer control for individual repositories. Docker Hub also doesn’t support any of LDAP, Active Directory and SAML, which means that you can’t rely on your organization’s internal user directory and groups for restricting access to your repositories.
@@ -348,7 +337,6 @@ Overall, Docker Hub works well for managing private images and automated image b
 
 	+ inexpensive and usage-independent pricing 
  
- 
 ## Docker Hub Entreprise
 
 **Top Pro**
@@ -356,8 +344,7 @@ Overall, Docker Hub works well for managing private images and automated image b
 	* Supports LDAP
 	* Comes with enterprise support for Docker Engine 1.6
  
- 
-##  Microsoft Container Registry
+## Microsoft Container Registry
  
  The last one from microsoft, will host windows image, instead of docker hub. 
  November 2018.
