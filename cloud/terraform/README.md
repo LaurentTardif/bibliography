@@ -55,101 +55,131 @@ Note : for some strange reason i need to create the resource group, add the appl
 
 # Configure the Microsoft Azure Provider
 
- provider "azurerm" {
-  subscription_id = "XX"
-  client_id       = "XX"
-  client_secret   = "XX"
-  tenant_id       = "XX"
- }
+```hcl
+provider "azurerm" {
+ subscription_id = "XX"
+ client_id       = "XX"
+ client_secret   = "XX"
+ tenant_id       = "XX"
+}
+```
 
 # Create a resource group
 
- resource "azurerm_resource_group" "B0006_CRP_teraform_INT" {
-   name     = "B0006_CRP_teraform_INT"
-   location = "westeurope"
- }
+```hcl
+resource "azurerm_resource_group" "B0006_CRP_teraform_INT" {
+  name     = "B0006_CRP_teraform_INT"
+  location = "westeurope"
+}
+```
 
 # Create a virtual network in the web_servers resource group
 
- resource "azurerm_virtual_network" "teraform_INT" {
-   name                = "teraform_INT_virtualNetwork"
-   address_space       = ["10.0.0.0/16"]
-   location            = "westeurope"
-   resource_group_name = "${azurerm_resource_group.B0006_CRP_teraform_INT.name}"
- }
-
- resource "azurerm_subnet" "teraform_INT" {
-  name                 = "teraform_INT_subnet"
-  resource_group_name  = "${azurerm_resource_group.B0006_CRP_teraform_INT.name}"
-  virtual_network_name = "${azurerm_virtual_network.teraform_INT.name}"
-  address_prefix       = "10.0.2.0/24"
- }
-
- resource "azurerm_network_interface" "teraform_INT" {
-  name                = "teraform_INT_networlInterface"
+```hcl
+resource "azurerm_virtual_network" "teraform_INT" {
+  name                = "teraform_INT_virtualNetwork"
+  address_space       = ["10.0.0.0/16"]
   location            = "westeurope"
   resource_group_name = "${azurerm_resource_group.B0006_CRP_teraform_INT.name}"
+}
+```
 
-  ip_configuration {
-    name                          = "testconfiguration1"
-    subnet_id                     = "${azurerm_subnet.teraform_INT.id}"
-    private_ip_address_allocation = "dynamic"
-  }
+```hcl
+resource "azurerm_subnet" "teraform_INT" {
+ name                 = "teraform_INT_subnet"
+ resource_group_name  = "${azurerm_resource_group.B0006_CRP_teraform_INT.name}"
+ virtual_network_name = "${azurerm_virtual_network.teraform_INT.name}"
+ address_prefix       = "10.0.2.0/24"
+}
+```
+
+```hcl
+resource "azurerm_network_interface" "teraform_INT" {
+ name                = "teraform_INT_networlInterface"
+ location            = "westeurope"
+ resource_group_name = "${azurerm_resource_group.B0006_CRP_teraform_INT.name}"
+```
+
+```hcl
+ ip_configuration {
+   name                          = "testconfiguration1"
+   subnet_id                     = "${azurerm_subnet.teraform_INT.id}"
+   private_ip_address_allocation = "dynamic"
  }
+}
+```
 
- resource "azurerm_storage_account" "teraform_INT" {
-  name                = "teraformstorageaccount"
-  resource_group_name = "${azurerm_resource_group.B0006_CRP_teraform_INT.name}"
-  location            = "westeurope"
-  account_type        = "Standard_LRS"
+```hcl
+resource "azurerm_storage_account" "teraform_INT" {
+ name                = "teraformstorageaccount"
+ resource_group_name = "${azurerm_resource_group.B0006_CRP_teraform_INT.name}"
+ location            = "westeurope"
+ account_type        = "Standard_LRS"
+```
 
-  tags {
-    environment = "integration"
-  }
+```hcl
+ tags {
+   environment = "integration"
  }
+}
+```
 
- resource "azurerm_storage_container" "teraform_INT" {
-  name                  = "teraformintcontainer"
-  resource_group_name   = "${azurerm_resource_group.B0006_CRP_teraform_INT.name}"
-  storage_account_name  = "${azurerm_storage_account.teraform_INT.name}"
-  container_access_type = "private"
- }
+```hcl
+resource "azurerm_storage_container" "teraform_INT" {
+ name                  = "teraformintcontainer"
+ resource_group_name   = "${azurerm_resource_group.B0006_CRP_teraform_INT.name}"
+ storage_account_name  = "${azurerm_storage_account.teraform_INT.name}"
+ container_access_type = "private"
+}
+```
 
- resource "azurerm_virtual_machine" "teraform_INT" {
-  name                  = "teraform_INT_virtualMachine1"
-  location              = "westeurope"
-  resource_group_name   = "${azurerm_resource_group.B0006_CRP_teraform_INT.name}"
-  network_interface_ids = ["${azurerm_network_interface.teraform_INT.id}"]
-  vm_size               = "Standard_A0"
+```hcl
+resource "azurerm_virtual_machine" "teraform_INT" {
+ name                  = "teraform_INT_virtualMachine1"
+ location              = "westeurope"
+ resource_group_name   = "${azurerm_resource_group.B0006_CRP_teraform_INT.name}"
+ network_interface_ids = ["${azurerm_network_interface.teraform_INT.id}"]
+ vm_size               = "Standard_A0"
+```
 
-  storage_image_reference {
-    publisher = "Canonical"
-    offer     = "UbuntuServer"
-    sku       = "14.04.2-LTS"
-    version   = "latest"
-  }
+```hcl
+storage_image_reference {
+  publisher = "Canonical"
+  offer     = "UbuntuServer"
+  sku       = "14.04.2-LTS"
+  version   = "latest"
+}
+```
 
-  storage_os_disk {
-    name          = "myosdisk1"
-    vhd_uri       = "${azurerm_storage_account.teraform_INT.primary_blob_endpoint}${azurerm_storage_container.teraform_INT.name}/myosdisk1.vhd"
-    caching       = "ReadWrite"
-    create_option = "FromImage"
-  }
+```hcl
+storage_os_disk {
+  name          = "myosdisk1"
+  vhd_uri       = "${azurerm_storage_account.teraform_INT.primary_blob_endpoint}${azurerm_storage_container.teraform_INT.name}/myosdisk1.vhd"
+  caching       = "ReadWrite"
+  create_option = "FromImage"
+}
+```
 
-  os_profile {
-    computer_name  = "hostname"
-    admin_username = "XXXXXXXXXXXXXX"
-    admin_password = "YYYYYYYYYYYYYY"
-  }
+```hcl
+os_profile {
+  computer_name  = "hostname"
+  admin_username = "XXXXXXXXXXXXXX"
+  admin_password = "YYYYYYYYYYYYYY"
+}
+```
 
-  os_profile_linux_config {
-    disable_password_authentication = false
-  }
+```hcl
+os_profile_linux_config {
+  disable_password_authentication = false
+}
+```
 
+```hcl
   tags {
     environment = "integraton"
   }
 }
+```
 
 ### plan and create
 

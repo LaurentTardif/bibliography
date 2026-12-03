@@ -75,21 +75,25 @@ Current is 2.7.3  , 3.0 is comming.
 
 in etc/hadoop/core-site.xml:
 
- <configuration>
-    <property>
-        <name>fs.defaultFS</name>
-        <value>hdfs://localhost:9000</value>
-    </property>
- </configuration>
+```bash
+<configuration>
+   <property>
+       <name>fs.defaultFS</name>
+       <value>hdfs://localhost:9000</value>
+   </property>
+</configuration>
+```
 
 in etc/hadoop/hdfs-site.xml:
 
- <configuration>
-    <property>
-        <name>dfs.replication</name>
-        <value>1</value>
-    </property>
- </configuration>
+```bash
+<configuration>
+   <property>
+       <name>dfs.replication</name>
+       <value>1</value>
+   </property>
+</configuration>
+```
 
 #### Setup ssh
 
@@ -110,10 +114,12 @@ in etc/hadoop/hdfs-site.xml:
 
 #### firewall setting for centos 7
 
- sudo firewall-cmd --get-active-zones
- sudo firewall-cmd --zone=public --add-port=9000/tcp --permanent
- sudo firewall-cmd --zone=public --add-port=50070/tcp --permanent
- sudo firewall-cmd --reload
+```bash
+sudo firewall-cmd --get-active-zones
+sudo firewall-cmd --zone=public --add-port=9000/tcp --permanent
+sudo firewall-cmd --zone=public --add-port=50070/tcp --permanent
+sudo firewall-cmd --reload
+```
 
 #### LEt's start name node and data node
 
@@ -174,21 +180,25 @@ sbin/stop-dfs.sh
 
 Configure parameters as follows:etc/hadoop/mapred-site.xml:
 
- <configuration>
-    <property>
-        <name>mapreduce.framework.name</name>
-        <value>yarn</value>
-    </property>
- </configuration>
+```bash
+<configuration>
+   <property>
+       <name>mapreduce.framework.name</name>
+       <value>yarn</value>
+   </property>
+</configuration>
+```
 
 etc/hadoop/yarn-site.xml:
 
- <configuration>
-    <property>
-        <name>yarn.nodemanager.aux-services</name>
-        <value>mapreduce_shuffle</value>
-    </property>
- </configuration>
+```bash
+<configuration>
+   <property>
+       <name>yarn.nodemanager.aux-services</name>
+       <value>mapreduce_shuffle</value>
+   </property>
+</configuration>
+```
 
 Start ResourceManager daemon and NodeManager daemon:
 

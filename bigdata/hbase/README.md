@@ -654,17 +654,19 @@ A good starting set of plugins can be found at : git clone https://github.com/ha
  hbase(main):007:0>  put 'musicband', 'The core' , 'informations:Style', 'Jazz'
  hbase(main):008:0>  put 'musicband', 'The core' , 'informations:Country', 'Norway'
 
- hbase(main):009:0> scan 'musicband' , {COLUMN => 'informations'}
- ROW                                COLUMN+CELL
-  The core                          column=informations:Country, timestamp=1491408111337, value=Norway
-  The core                          column=informations:Lead, timestamp=1491407996565, value=Espen Aalberg
-  The core                          column=informations:Style, timestamp=1491408102049, value=Jazz
-  The core                          column=informations:Year, timestamp=1491408074355, value=1999
-  U2                                column=informations:Name, timestamp=1491396362728, value=U2
-  U2                                column=informations:Singer, timestamp=1491396400135, value=Bono
-  U2                                column=informations:Style, timestamp=1491396460243, value=Rock
-  U2                                column=informations:Year, timestamp=1491396452455, value=1976
- 2 row(s) in 0.0920 seconds
+```text
+hbase(main):009:0> scan 'musicband' , {COLUMN => 'informations'}
+ROW                                COLUMN+CELL
+ The core                          column=informations:Country, timestamp=1491408111337, value=Norway
+ The core                          column=informations:Lead, timestamp=1491407996565, value=Espen Aalberg
+ The core                          column=informations:Style, timestamp=1491408102049, value=Jazz
+ The core                          column=informations:Year, timestamp=1491408074355, value=1999
+ U2                                column=informations:Name, timestamp=1491396362728, value=U2
+ U2                                column=informations:Singer, timestamp=1491396400135, value=Bono
+ U2                                column=informations:Style, timestamp=1491396460243, value=Rock
+ U2                                column=informations:Year, timestamp=1491396452455, value=1976
+2 row(s) in 0.0920 seconds
+```
 
 ### populate some data
 
@@ -696,29 +698,35 @@ Let's do a linear massive import in order to see what's happening.
 
 **scan the information column**
 
- hbase(main):027:0> scan 'musicband' , {COLUMNS=>'informations',LIMIT=>2}
- ROW                                COLUMN+CELL
-  U2                                column=informations:Name, timestamp=1491396362728, value=U2
-  U2                                column=informations:Singer, timestamp=1491396400135, value=Bono
-  U2                                column=informations:Style, timestamp=1491396460243, value=Rock
-  U2                                column=informations:Year, timestamp=1491396452455, value=1976
- 1 row(s) in 0.0940 seconds
+```text
+hbase(main):027:0> scan 'musicband' , {COLUMNS=>'informations',LIMIT=>2}
+ROW                                COLUMN+CELL
+ U2                                column=informations:Name, timestamp=1491396362728, value=U2
+ U2                                column=informations:Singer, timestamp=1491396400135, value=Bono
+ U2                                column=informations:Style, timestamp=1491396460243, value=Rock
+ U2                                column=informations:Year, timestamp=1491396452455, value=1976
+1 row(s) in 0.0940 seconds
+```
 
 **scan the show column (the one with one million entries)**
 
- hbase(main):028:0> scan 'musicband' , {COLUMNS=>'show',LIMIT=>2}
- ROW                                COLUMN+CELL
-  Paris-1980-1                      column=show:Number, timestamp=1491397656171, value=1
-  Paris-1980-10                     column=show:Number, timestamp=1491397656512, value=10
- 2 row(s) in 0.0310 seconds
+```text
+hbase(main):028:0> scan 'musicband' , {COLUMNS=>'show',LIMIT=>2}
+ROW                                COLUMN+CELL
+ Paris-1980-1                      column=show:Number, timestamp=1491397656171, value=1
+ Paris-1980-10                     column=show:Number, timestamp=1491397656512, value=10
+2 row(s) in 0.0310 seconds
+```
 
 **start at row 300000 ...**
 
- hbase(main):012:0> scan 'musicband' , {COLUMNS=>'show',STARTROW => 'Paris-1980-300000', LIMIT=>2}
- ROW                                COLUMN+CELL
-  Paris-1980-4                      column=show:Number, timestamp=1491397656329, value=4
-  Paris-1980-5                      column=show:Number, timestamp=1491397656360, value=5
- 2 row(s) in 0.0200 seconds
+```text
+hbase(main):012:0> scan 'musicband' , {COLUMNS=>'show',STARTROW => 'Paris-1980-300000', LIMIT=>2}
+ROW                                COLUMN+CELL
+ Paris-1980-4                      column=show:Number, timestamp=1491397656329, value=4
+ Paris-1980-5                      column=show:Number, timestamp=1491397656360, value=5
+2 row(s) in 0.0200 seconds
+```
 
 > **Tip:**
 >

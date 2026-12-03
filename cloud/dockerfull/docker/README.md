@@ -71,9 +71,11 @@ NOTE: to check local images now, run : docker images
  
 ```
 
+```text
  REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
 docker-whale        latest              2e261c9e4cbb        35 minutes ago      256 MB
 docker/whalesay     latest              6b362a9f73eb        21 months ago       247 MB
+```
 
 ```text
  
@@ -110,10 +112,12 @@ Now, let's tag the image and push it to docker hub
 
 ```
 
+```text
 docker images
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
 docker-whale        latest              2e261c9e4cbb        About an hour ago   256 MB
 docker/whalesay     latest              6b362a9f73eb        21 months ago       247 MB
+```
 
 docker tag 2e261c9e4cbb ouelcum/docker-whale:1.0
 

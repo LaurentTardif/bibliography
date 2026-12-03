@@ -138,9 +138,11 @@ http://your_server_ip:9100/metrics excerpt
 
 # TYPE go_gc_duration_seconds summary
 
- go_gc_duration_seconds{quantile="0"} 0.00023853100000000002
- go_gc_duration_seconds{quantile="0.25"} 0.00023998700000000002
- go_gc_duration_seconds{quantile="0.5"} 0.00028122
+```text
+go_gc_duration_seconds{quantile="0"} 0.00023853100000000002
+go_gc_duration_seconds{quantile="0.25"} 0.00023998700000000002
+go_gc_duration_seconds{quantile="0.5"} 0.00028122
+```
 
 1. . .
 
@@ -181,8 +183,10 @@ Note that you redirected the output of the Prometheus server to a file called pr
 Once the server is ready, you will see the following messages in the file:
 prometheus.log excerpt
 
+```text
 INFO[0000] Starting target manager...         file=targetmanager.go line=75
 INFO[0000] Listening on :9090                 file=web.go line=118
+```
 
 Use a browser to visit Prometheus's homepage available at http://your_server_ip:9090. You'll see the following homepage.
 
@@ -226,6 +230,7 @@ Take care of ending / in input and output configuration
 
 ---
 
+```text
 server {
         listen 10.0.0.6:8080 ;
         listen localhost:8080 ;
@@ -260,13 +265,16 @@ server {
         }
 }
 ---
+```
 
 #### Prometheus and grafana
 
 **to start promotheus**
 
- export DATABASE_URL=sqlite3:$HOME/prometheus/databases/mydb.sqlite3
-  nohup ./prometheus -web.external-url http://<TheHostWhereYouStartNginx>:8080/prometheus/ &
+```text
+export DATABASE_URL=sqlite3:$HOME/prometheus/databases/mydb.sqlite3
+ nohup ./prometheus -web.external-url http://<TheHostWhereYouStartNginx>:8080/prometheus/ &
+```
 
 **In grafana configuration file (default.ini)**
 
@@ -286,8 +294,10 @@ server {
 
 **to start grafana**
 
- export RAILS_ENV=production
- nohup  ./bin/grafana-server web &
+```text
+export RAILS_ENV=production
+nohup  ./bin/grafana-server web &
+```
 
 ## Query examples/
 
@@ -343,10 +353,12 @@ The same expression, but summed by application, could be written like this:
 
 If the same fictional cluster scheduler exposed CPU usage metrics like the following for every instance:
 
- instance_cpu_time_ns{app="lion", proc="web", rev="34d0f99", env="prod", job="cluster-manager"}
- instance_cpu_time_ns{app="elephant", proc="worker", rev="34d0f99", env="prod", job="cluster-manager"}
- instance_cpu_time_ns{app="turtle", proc="api", rev="4d3a513", env="prod", job="cluster-manager"}
- instance_cpu_time_ns{app="fox", proc="widget", rev="4d3a513", env="prod", job="cluster-manager"}
+```text
+instance_cpu_time_ns{app="lion", proc="web", rev="34d0f99", env="prod", job="cluster-manager"}
+instance_cpu_time_ns{app="elephant", proc="worker", rev="34d0f99", env="prod", job="cluster-manager"}
+instance_cpu_time_ns{app="turtle", proc="api", rev="4d3a513", env="prod", job="cluster-manager"}
+instance_cpu_time_ns{app="fox", proc="widget", rev="4d3a513", env="prod", job="cluster-manager"}
+```
 
 We could get the top 3 CPU users grouped by application (app) and process type (proc) like this:
 
@@ -453,6 +465,7 @@ https://prometheus.io/docs/visualization/template_examples/
 
 ### RAbbit MQ
 
+```text
 {
   "annotations": {
     "list": [
@@ -1128,3 +1141,4 @@ https://prometheus.io/docs/visualization/template_examples/
   "uid": "a2-uOYZZz",
   "version": 10
 }
+```
